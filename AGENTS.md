@@ -11,19 +11,7 @@
 
 > 本節為索引，細則以各章與各 Skill 為準（2026-12-04 新增）。規則之由來與討論經過見 [`HISTORY.md`](./HISTORY.md)，執行工作時無須閱讀。
 
-**做什麼事，先讀什麼**
-
-| 工作 | 先讀 |
-|---|---|
-| 接手、不知從何開始 | 第六章第 4 節：`git log --oneline -10`、整份 `wiki/todo.md` |
-| 收錄或上架論文、`raw/` 出現新檔 | [`paper-pipeline`](./.agents/skills/paper-pipeline/SKILL.md)（S0 至 S10），以 `pipeline_status.py <slug>` 查進度 |
-| 撰寫、修改或查核 Wiki 內容 | [`wiki-content-audit`](./.agents/skills/wiki-content-audit/SKILL.md) 與其 `references/common-errors.md`；第七章第 4 節 |
-| 撰寫或修訂卡片、建置論文頁與卡片牆 | [`paper-card-writer`](./.agents/skills/paper-card-writer/SKILL.md)（`references/` 逐份讀完） |
-| 解析或翻譯論文 PDF | [`paper-pdf-parser`](./.agents/skills/paper-pdf-parser/SKILL.md)、[`academic-paper-translator`](./.agents/skills/academic-paper-translator/SKILL.md) |
-| 修改 `web/` 之版面、配色、字體 | [`DESIGN.md`](./DESIGN.md)（含第九章否決紀錄）與 `web/assets/css/theme.css` |
-| Frontmatter 欄位與標籤 | 第七章第 1、2 節、第八章 |
-| 寫日誌 | 第六章第 5 節 |
-| 提交、推送、同步 | [`git-sync-guardian`](./.agents/skills/git-sync-guardian/SKILL.md)；第十章 |
+**做什麼事，先讀什麼**：見第六章開頭之「Skill 一覽與工作入口」表。
 
 **每次都要遵守**
 
@@ -90,52 +78,14 @@
 
 ## 四、系統架構（Three Layers + Presentation）
 
-本專案由嚴格的三層結構與一個前端展示層組成：
+本專案由三層結構與一個前端展示層組成（完整目錄樹見 [`README.md`](./README.md)「專案結構」，2026-12-04 起不在本檔重複）：
 
-```text
-Epoch-Kairos/
-├── AGENTS.md                  # 【第三層：Schema】本規範文件，指導 AI 如何維護與擴充知識庫
-├── README.md                  # 專案介紹與 GitHub Pages 瀏覽入口說明
-├── DESIGN.md                  # 美術方向紀錄（已定、待決與否決之視覺決策）
-├── HISTORY.md                 # 專案演進紀錄（規則與美術之演進經過；不隨對話載入，現行規則仍以本檔與 DESIGN.md 為準）
-├── .agents/skills/            # 專屬 Skill 正本（見第六章開頭之 Skill 一覽）
-├── .claude/skills/            # 供 Claude Code 載入之轉介檔，內容指向 .agents/skills/ 正本
-├── .github/workflows/pages.yml # GitHub Pages 自動發布（web/ 有變動之推送觸發；web/prototypes/ 不上站）
-├── docs/screenshots/          # README 展示用靜態截圖（不上站）
-├── tools/                     # 建置腳本（不隨 GitHub Pages 公開）
-│   ├── build_home.py          # 自 wiki/ Frontmatter 與已提交之卡片檔產生 web/index.html（知識星圖與卡片牆首頁）
-│   ├── home_template.html     # 首頁 HTML 範本（資料由 build_home.py 內嵌）
-│   ├── build_paper_prototype.py # 自 wiki/cards/ 與 wiki/papers/ 產生論文頁 web/papers/<slug>/index.html，附自我檢查
-│   ├── paper_template.html    # 論文頁 HTML 範本（樣稿「論文頁 F」；論文頁之卡片、長文與切換互動之樣式與程式皆內嵌於此）
-│   ├── wiki_redirects.py      # 辨識舊路徑轉介檔（第五章第 2 條），供建置與檢查腳本共用
-│   └── tests/                 # 建置與流程腳本之回歸測試（python -m unittest discover -s tools/tests）
-│
-├── raw/                       # 【第一層：Raw Sources】原始資料層（不可變，Immutable）
-│   ├── my-focus/              # 【使用者專屬關注區】存放個人精選研究、私人筆記與核心關注資料（含私有索引 my-index.md）
-│   └── (存放論文原始摘要、筆記草稿、新聞、外部文獻剪藏)
-│
-├── wiki/                      # 【第二層：The Wiki】知識庫核心層（由 AI 讀寫與維護）
-│   ├── index.md               # 內容目錄索引（Content Catalog，按年份與領域組織）
-│   ├── log.md                 # 時間流水帳日誌（Append-only，記錄所有操作）
-│   ├── issues.md              # 內容問題清單（只放尚未結案之查核發現，見第七章第 4 節）
-│   ├── issues/closed/         # 已結案問題之歸檔（一頁一檔，路徑對應 wiki/ 下之頁面，只追加）
-│   ├── todo.md                # 待辦清單（交接事項、未完成任務、待使用者確認之工作，見第七章第 5 節）
-│   ├── papers/                # 結構化論文知識頁（Markdown）
-│   ├── concepts/              # 跨領域核心概念與實體頁（Markdown）
-│   ├── evidence/              # 證據表（每頁一檔，記錄主張與第一手來源之對應，見第七章第 4 節）
-│   └── cards/                 # 卡片文字檔（每篇一檔：封面斷行、導語、Card 2–6 與 Card 3 示意圖，見 paper-card-writer）
-│
-└── web/                       # 【展示層：Web Presentation】供 GitHub Pages 部署之成果
-    ├── index.html             # 知識星圖首頁（由 tools/build_home.py 產生，勿手改；含隱藏機關進入「我的星系」#my-constellation）
-    ├── assets/                # 前端靜態資源（CSS、JS、字體）
-    │   ├── css/
-    │   │   ├── theme.css      # 配色體系與全域變數（色碼唯一真實來源）
-    │   │   └── starmap.css    # 首頁樣式：星空、左欄懸星索引、知識星圖、群星檔案卡片牆與手機版
-    │   └── js/
-    │       └── starmap.js     # 首頁互動：星圖與卡片牆篩選、說明框、我的星系與星空背景
-    ├── prototypes/            # 樣稿與手機原型（非正式頁面）
-    └── papers/                # 每篇論文之專屬雙欄互動頁（由 tools/build_paper_prototype.py 產生，勿手改）
-```
+| 層 | 位置 | 內容 | AI 權限 |
+|---|---|---|---|
+| 第一層 Raw Sources | `raw/`（私有倉庫 Mine-RAW） | 原始論文、筆記與 `raw/my-focus/`（含私有索引 `my-index.md`） | 唯讀（第五章第 1 條） |
+| 第二層 The Wiki | `wiki/` | `index.md`、`log.md`、`issues.md` 與 `issues/closed/`、`todo.md`、`papers/`、`concepts/`、`evidence/`、`cards/` | 讀寫 |
+| 第三層 The Schema | `AGENTS.md`，另有 `DESIGN.md`、`HISTORY.md`、`.agents/skills/`（`.claude/skills/` 為轉介檔） | 作業規範、美術方向、演進紀錄與工作流 | 與使用者共同修訂 |
+| 展示層 | `web/`，由 `tools/` 之腳本與範本產生 | 首頁 `index.html`、論文頁 `papers/<slug>/`、`assets/`（`theme.css` 為色碼唯一來源） | 改範本與 `assets/`；產生之頁面不得手改 |
 
 ---
 
@@ -167,19 +117,22 @@ Epoch-Kairos/
 
 ## 六、AI 核心作業流程（Core Operations）
 
-AI 在協作時，必須嚴格遵循以下四大標準作業程序（SOP）：
-
-> **專屬 Skill 一覽**：正本一律置於 `.agents/skills/<名稱>/SKILL.md`，各 AI 於對應工作開始前須先完整讀取。Claude Code 只會自動載入 `.claude/skills/`，故另於該處放置同名轉介檔，內容僅指向正本；修改時只改正本，轉介檔不得另寫規則。
+> **Skill 一覽與工作入口**：Skill 正本一律置於 `.agents/skills/<名稱>/SKILL.md`，各 AI 於對應工作開始前須先完整讀取。Claude Code 只會自動載入 `.claude/skills/`，故另於該處放置同名轉介檔，內容僅指向正本；修改時只改正本，轉介檔不得另寫規則。
 >
-> | Skill | 何時使用 |
+> | 工作 | 先讀 |
 > |---|---|
-> | [`paper-pipeline`](./.agents/skills/paper-pipeline/SKILL.md) | **收錄論文之總入口**：`raw/` 出現新原始檔、使用者要求收錄或上架、或要把某篇補到完成時，先讀此 Skill。依 S0 至 S10 規定每一步照哪份 Skill 做、產出哪些檔案、以哪個指令證明完成（從收件、證據表、論文頁、概念頁與索引、核對、卡片、論文頁網頁，到首頁星圖或我的星系與卡片牆、提交）；附 `pipeline_status.py`（全庫與單篇進度、待收錄原始檔）與 `verify_star.js`（瀏覽器確認星圖或我的星系已上架） |
-> | [`wiki-content-audit`](./.agents/skills/wiki-content-audit/SKILL.md) | Ingest 起草前（寫作模式）、Lint 第 2 條與任何事實查核（查核模式）；附 `lint_wiki.py`、`crossref_check.py` 兩支檢查腳本，`issues_for.py`（查某頁之問題與歷史）、`archive_issues.py`（已結案問題歸檔），以及 `references/common-errors.md`（由已結案問題歸納之常見錯誤清單，起草與查核前必讀） |
-> | [`academic-paper-translator`](./.agents/skills/academic-paper-translator/SKILL.md) | 將論文譯為繁體中文或重建 PDF 時 |
-> | [`paper-pdf-parser`](./.agents/skills/paper-pdf-parser/SKILL.md) | Ingest 第 1 步與查核時，將 `raw/` 論文 PDF 抽成附頁碼標記之文字，以搜尋主張出處；預設用 PyMuPDF，MinerU 僅用於純圖片、亂碼 PDF 或抄寫長公式；輸出一律只當草稿，須回原 PDF 核對，且只可在本機解析 |
-> | [`git-sync-guardian`](./.agents/skills/git-sync-guardian/SKILL.md) | 任何 Git 同步、提交與推送（見第十章） |
-> | [`paper-card-writer`](./.agents/skills/paper-card-writer/SKILL.md) | Ingest 第 4 步、回填或修訂卡片時：撰寫 `wiki/cards/<slug>.md`（首頁封面卡與論文頁 Card 1–6 之文字、Card 3 示意圖），並建置論文頁、放上首頁卡片牆且兩者皆驗證；`references/` 須逐份讀完，附 `check_cards.py` 檢查腳本、`venue_short_lookup.py` 期刊簡稱查詢腳本與 `verify_page.js`、`verify_wall.js` 瀏覽器驗證腳本 |
-> | `subagent-dispatch`（使用者層級，不在本倉庫） | 僅 Claude Code 於使用者的 Mac 上擔任總指揮時使用，正本位於該機之 `~/.claude/skills/subagent-dispatch/`，其他 AI 與其他機器讀不到，亦無須讀取。Claude Code 可能依此把工作派給本機的外部命令列代理（Antigravity Gemini、OpenCode 之 MiniMax、GLM、DeepSeek、Codex 等），並採「子代理交叉驗證數輪，再由總指揮回原文查核、退回修正」之迴圈，故提交、日誌與問題清單之處理紀錄可能出現子代理署名。子代理仍須遵守本檔全部規範（第五章 `raw/` 唯讀、第九章日誌身分標註、第十章只提交自己的修改）；其結論由總指揮核對後才算完成。多個代理同時改檔時，一律依第十章第 8 條各用獨立 worktree |
+> | 接手、不知從何開始 | 本章第 4 節：`git log --oneline -10`、整份 `wiki/todo.md` |
+> | 收錄或上架論文、`raw/` 出現新檔、把某篇補到完成 | [`paper-pipeline`](./.agents/skills/paper-pipeline/SKILL.md)：收錄總入口，S0 至 S10 每步寫明照哪份 Skill、產出檔案與完成條件指令；附 `pipeline_status.py`（進度、待收錄原始檔）與 `verify_star.js` |
+> | 起草或修改 Wiki 內容、事實查核 | [`wiki-content-audit`](./.agents/skills/wiki-content-audit/SKILL.md)：寫作模式與查核模式，先讀 `references/common-errors.md`；附 `lint_wiki.py`、`crossref_check.py`、`issues_for.py`、`archive_issues.py` |
+> | 撰寫或修訂卡片、建置論文頁與首頁卡片牆 | [`paper-card-writer`](./.agents/skills/paper-card-writer/SKILL.md)：`references/` 逐份讀完；附 `check_cards.py`、`venue_short_lookup.py`、`verify_page.js`、`verify_wall.js` |
+> | 解析論文 PDF、搜尋主張出處 | [`paper-pdf-parser`](./.agents/skills/paper-pdf-parser/SKILL.md)：預設 PyMuPDF，MinerU 僅用於純圖片、亂碼 PDF 或長公式；輸出只當草稿，須回原 PDF 核對，只可在本機解析 |
+> | 翻譯論文或重建 PDF | [`academic-paper-translator`](./.agents/skills/academic-paper-translator/SKILL.md) |
+> | 提交、推送、同步 | [`git-sync-guardian`](./.agents/skills/git-sync-guardian/SKILL.md)；第十章 |
+> | 修改 `web/` 之版面、配色、字體 | [`DESIGN.md`](./DESIGN.md)（含第九章否決紀錄）與 `web/assets/css/theme.css` |
+> | Frontmatter 欄位與標籤 | 第七章第 1、2 節、第八章 |
+> | 寫日誌 | 本章第 5 節 |
+>
+> `subagent-dispatch`（使用者層級，不在本倉庫）：僅 Claude Code 於使用者的 Mac 上擔任總指揮時使用，其他 AI 與其他機器讀不到，亦無須讀取。總指揮可能依此把工作派給本機的外部命令列代理（Antigravity Gemini、OpenCode 之 MiniMax、GLM、DeepSeek、Codex 等）交叉驗證，故提交、日誌與問題清單可能出現子代理署名；子代理仍須遵守本檔全部規範，其結論由總指揮核對後才算完成。多個代理同時改檔時，各用獨立 worktree，做法見該 Skill。
 
 ### 1. Ingest（收錄新來源）
 當使用者在 `raw/` 放入新文件或指令收錄一篇論文時，AI 必須依 [`paper-pipeline`](./.agents/skills/paper-pipeline/SKILL.md) 之 S0 至 S10 逐步執行，每一步以其完成條件之指令確認後才進下一步；`python .agents/skills/paper-pipeline/scripts/pipeline_status.py <slug>` 九步皆 OK 才算收錄完成。各步之做法、產出檔案與完成條件以該 Skill 為準；以下 5 步只列不可省略之原則（2026-12-04 起刪去與 Skill 重複之說明）：
@@ -200,21 +153,19 @@ AI 在協作時，必須嚴格遵循以下四大標準作業程序（SOP）：
 3. 若提問產生了具備長期價值的洞見或對比分析，AI 應主動詢問是否將其存入 `wiki/concepts/` 或歸檔為新的知識卡片。
 
 ### 3. Lint（知識庫健康檢查）
-定期或於使用者要求時執行：
-1. **檢查孤島頁面**：標記沒有任何反向連結（Inbound Links）的條目，並比對論文頁 `concepts` 與概念頁 `papers` 兩欄位是否雙向對應。
-2. **檢查觀點衝突與技術迭代**：標記被後續新突破推翻或修正的舊論述。
-3. **檢查索引一致性**：確保 `raw/`、`wiki/papers/` 與 `web/` 三者的條目與 `status` 標記嚴格對齊（`status: published` 者必須存在對應之 `web/papers/` 目錄）。
-4. **檢查符號合規性**：確保全文無任何表情符號（Emoji）。
-5. **檢查 LaTeX 公式完整度**：確保公式排版合規，無截斷或解析錯誤；逐項確認化學離子使用 `\mathrm{}` 正體、長公式使用 `aligned` 斷行、公式內不含中文字元、金額已轉義。
-6. **檢查年份與作者真實性**：抽查 Frontmatter 之 `paper_year` 與 `authors` 是否與 Crossref 元資料一致，並確認 `authors` 未混入 `laureates`。
-7. **檢查標籤合規性**：確認 `domain` 為六大色系之一、`domain_tags` 全數落在第八章白名單內；`my_focus: true` 者須具備 `focus_role`、`focus_direction` 與 `focus_languages`（及選填之 `focus_tags`），並分別取自第七章第 1 節之六類角色鍵值與五大優化方向鍵值。
-8. **檢查連結有效性**：確認所有相對路徑連結指向實際存在之檔案，且全庫無 `file:///` 本機絕對路徑與殘留之 `[[...]]` 語法。
-9. **檢查核實狀態一致性**：論文頁與概念頁之 `verification` 須與 `wiki/issues.md` 及 `wiki/evidence/` 一致（規則見第七章第 4 節）。
-10. **檢查待辦清單格式**：`wiki/todo.md` 之標題、狀態、範圍與必填欄位合規，且編號不重複（規則見第七章第 5 節）。
-11. **檢查卡片文字檔**：`wiki/cards/` 各檔之欄位、字數、封面斷行、禁用詞、公式出處、示意圖規格、Card 3 方法出處（2026-11-27 起）、Card 4 數字與證據表（新卡片依位置比對）、Card 5 出處（新卡片須對到後續研究列與獎項官方來源），均符合 `paper-card-writer`。
-12. **檢查紀錄完整性**：日誌與問題清單只能追加，曾提交過之日誌條目與問題編號現在都須還在（比對 Git 歷史，見第十章第 9 條）；問題與待辦之「關聯」所列編號須存在（見第七章第 4、5 節）。
-
-> **工具分工**：第 1、3、4、5、7、8、9、10、12 條之可機械判斷部分由 `python .agents/skills/wiki-content-audit/scripts/lint_wiki.py` 執行（公式、化學式與長公式為啟發式檢查，警告須人工判斷）；第 6 條由 `crossref_check.py` 執行（需網路）；第 11 條由 `python .agents/skills/paper-card-writer/scripts/check_cards.py` 執行（`--missing` 另列出尚無卡片檔之論文）；第 2 條與內容事實查核依 `wiki-content-audit` 查核模式人工進行，發現之問題一律登記於 `wiki/issues.md`，不得只寫在日誌。每篇論文從原始檔到上架首頁之各步驟是否完成，以 `python .agents/skills/paper-pipeline/scripts/pipeline_status.py` 檢查（`--new` 列出 `raw/` 中尚未收錄之原始檔）。
+定期或於使用者要求時執行。標〔lint〕者由 `python .agents/skills/wiki-content-audit/scripts/lint_wiki.py` 機械檢查（公式類為啟發式，警告須人工判斷）；人工查核發現之問題一律登記於 `wiki/issues.md`，不得只寫在日誌。各篇收錄進度以 `pipeline_status.py` 檢查（`--new` 列出 `raw/` 中尚未收錄之原始檔）。
+1. **孤島頁面**：無反向連結之條目，以及論文頁 `concepts` 與概念頁 `papers` 之雙向對應〔lint〕。
+2. **觀點衝突與技術迭代**：被後續突破推翻或修正之舊論述〔人工，依 `wiki-content-audit` 查核模式〕。
+3. **索引一致性**：`raw/`、`wiki/papers/`、`web/` 之條目與 `status` 對齊，`published` 者須有 `web/papers/` 目錄〔lint〕。
+4. **符號合規性**：全文無表情符號〔lint〕。
+5. **LaTeX 公式**：化學離子 `\mathrm{}` 正體、長公式 `aligned` 斷行、公式內無中文、金額已轉義〔lint〕。
+6. **年份與作者**：`paper_year`、`authors` 與 Crossref 一致，`authors` 未混入 `laureates`〔`crossref_check.py`，需網路〕。
+7. **標籤合規性**：`domain` 為六值之一、`domain_tags` 在第八章白名單；`my_focus: true` 者之 `focus_*` 取自第七章第 1 節〔lint〕。
+8. **連結有效性**：相對路徑連結皆存在，無 `file:///` 與殘留之 `[[...]]`〔lint〕。
+9. **核實狀態一致性**：`verification` 與問題清單、證據表一致（第七章第 4 節）〔lint〕。
+10. **待辦清單格式**：標題、狀態、範圍、必填欄位與編號（第七章第 5 節）〔lint〕。
+11. **卡片文字檔**：符合 `paper-card-writer`〔`check_cards.py`；`--missing` 列出尚無卡片檔之論文〕。
+12. **紀錄完整性**：曾提交之日誌條目與問題編號仍在（第十章第 9 條），「關聯」所列編號存在〔lint〕。
 
 ### 4. Handoff（接手與交接）
 多個 AI 輪流接手同一專案。交接脈絡一律從下列來源取得，不從日誌整份讀取：
@@ -242,6 +193,7 @@ AI 在協作時，必須嚴格遵循以下四大標準作業程序（SOP）：
 * **標題時間一律以指令取得，嚴禁憑估計或記憶填寫**：寫入標題前先執行 `python .agents/skills/git-sync-guardian/scripts/log_time.py`，將輸出之臺北時間（UTC+8，格式 `YYYY-MM-DD HH:MM`）原樣填入 `## [...]`。此腳本不受本機時區影響，Windows、macOS 與雲端環境皆適用。`stage_log.py` 會擋下晚於現在 5 分鐘以上、或早於現在 60 分鐘以上之自己的新條目（後者僅於推送失敗後重試等情形，可以 `--allow-stale-log` 放行）。
 * **日誌連結一律使用相對路徑**，嚴禁寫入 `file:///C:/...` 等本機絕對路徑，以確保在 GitHub 與他台機器上皆不失效。
 * **寫入日誌即提交**：日誌條目代表一項工作已完成。追加自己的條目後，須在同一回合內依第十章以 `safe_commit_push.sh` 提交並推送該條目與本項工作修改的檔案，無須等待使用者另行指示（使用者明確要求暫緩時除外）。工作尚未完成、或使用者要求先不提交時，先不寫日誌；需記下進度或交接者，登記於 `wiki/todo.md`（見本章第 4 節）。寫入一律追加於檔尾，不得讀取後整檔覆寫，亦不得改動他人條目。
+* **子代理參與之紀錄**（2026-11-27 經使用者同意）：工作有子代理參與時，該項工作之日誌條目逐一列出參與之子代理、模型、角色（作者或審查者）、輪數與找到之問題編號；子代理不各自寫日誌，留言板只當即時進度、不作紀錄。
 
 ---
 
@@ -280,19 +232,13 @@ doi_url: "https://doi.org/10.1038/nn1525"
 > 在前台首頁（知識星圖之說明框）與每篇論文的封面卡片上，必須同時清晰並列標記 **「2005 發表 ｜ 2026 諾貝爾獎」**（以光遺傳學為例），兼顧科學史發表真實性與當代獲獎影響力。首頁一律簡稱「諾貝爾獎」；論文頁（Card 1 底部與長文頂部）寫 `honor` 括號前之獎項全名，如「2005 發表 ｜ 2026 諾貝爾生理學或醫學獎」（2026-11-09 使用者確認，依樣稿「論文頁 F」）。
 
 > **期刊簡稱（`venue_short`，選填）**：
-> 論文頁資訊欄與首頁顯示期刊或會議簡稱；未填時由 `venue` 自動縮短（取括號內縮寫或第一個逗號前之全名）。自動結果在論文頁資訊欄超過兩行（建置自我檢查會提示）或首頁卡片牆雙年份被截斷時（`verify_wall.js` 會提示），依序填期刊或學會自己通用的縮寫（`PNAS`、`AER`、`PRL`）或 Crossref 之 `short-container-title`；兩者皆無則不填；學會縮寫查不到第一手出處者，須經使用者確認才可填。不得自創縮寫或以中文意譯。修改後須重建首頁（`python tools/build_home.py`）。細則見 `paper-card-writer` 之 `references/paper-page.md` 第三節。
+> 論文頁資訊欄與首頁顯示期刊或會議簡稱，未填時由 `venue` 自動縮短；只在自動結果過長時填寫，且只能填期刊或學會通用縮寫或 Crossref 之 `short-container-title`，不得自創或以中文意譯，查不到第一手出處之學會縮寫須經使用者確認。細則見 `paper-card-writer` 之 `references/paper-page.md` 第三節。
 
 > **單篇頁容納多篇工作之原則**：
 > 諾貝爾獎常表彰橫跨數年的一系列論文。此時以最具代表性之單篇為主軸建立頁面，其餘奠基論文一律列入 `key_papers`，並於頁首加註本頁範圍說明，嚴禁將多篇成果混記為單篇之貢獻。
 
 > **卡片一句話（`card_line`，論文頁必填）**：
-> 首頁卡片牆採 F 版型「星窗＋一句話」（見 [`DESIGN.md`](./DESIGN.md) 第二章第 3 節），星窗內以學科色顯示 `card_line`，分行位置寫在卡片檔之「封面斷行」。論文頁 Card 1 用卡片檔中 60 字以內之「導語」（`hook` 多半過長且多術語，2026-11-09 起）；論文頁長文開頭用論文頁內文標題下之開頭引言（`> 「……」`）。`hook` 不在網站任何位置顯示，只作為撰寫導語之素材（2026-11-09 使用者確認），故不刪除，仍為必填且須忠於原文。`card_line`、導語、`hook` 三者不得互相代用。補充細則、斷行規則與範例見 `paper-card-writer` 之 `references/cover.md`，不得與下列規則衝突。撰寫規則：
-> * 20 字以內，全形標點計入字數。
-> * 主詞是「這篇做了什麼」，寫出具體的動作與對象，讓非本領域讀者一眼看懂。
-> * 不用「開創性」、「顛覆性」、「革命性」等評價形容詞，不用縮寫與術語（如 NMT、RAG、Transformer）；研究對象之語言名、物質名可保留。
-> * 不放數值與公式；「第一次」、「證明」等強斷言須有論文頁正文或 `wiki/evidence/` 證據表支持。
-> * 須能切成封面斷行：全形逗號必在行尾、每行 9 字以內、最多 3 行（`paper-card-writer` 之 `references/cover.md` 第三節）；`lint_wiki.py` 會估算最少行數並提示。
-> * 範例：光遺傳學「用一道藍光，開關大腦裡特定的神經元」、Attention「不再逐字讀句子，讓每個字同時看見整句」、LIGO「第一次直接測到黑洞相撞發出的重力波」、Aghion「新技術淘汰舊技術，經濟才能長期成長」、賽德克語機器翻譯「讓電腦在賽德克語與中文之間翻譯」。
+> 首頁卡片星窗內之短句（DESIGN.md 第二章第 3 節），分行寫在卡片檔之「封面斷行」。論文頁 Card 1 用卡片檔之「導語」，長文開頭用論文頁之開頭引言；`hook` 不在網站顯示，只作為撰寫導語之素材，仍為必填且須忠於原文（2026-11-09 使用者確認）；`card_line`、導語、`hook` 三者不得互相代用。撰寫要點：20 字以內（全形標點計入）；主詞是「這篇做了什麼」；不用評價形容詞與縮寫術語；不放數值與公式；強斷言須有證據支持；須能切成每行 9 字以內、最多 3 行之封面斷行。細則與範例見 `paper-card-writer` 之 `references/cover.md`（例：光遺傳學「用一道藍光，開關大腦裡特定的神經元」）。
 
 > **個人關注欄位（僅 `my_focus: true` 者填寫）**：
 > 前台「我的星系」以下列欄位分類與呈現使用者之研究關注，置於 `my_focus` 之後：
@@ -382,14 +328,10 @@ verification: "unverified"    # 內容核實狀態，同論文頁（見第七章
    - **發現於**：wiki/log.md [YYYY-MM-DD HH:MM] audit（執行代理）
    ```
    * 第二段狀態取 `open`（待修正）、`fixed`（已修正）、`wontfix`（經使用者同意保留，須加註理由）。第三段為相對於 `wiki/` 之檔案路徑；第五段判定取 `wiki-content-audit` 之六種判定。
-   * 修正時將狀態改為 `fixed`，並追加一行 `- **處理**：日期、執行代理、修正方式`。問題清單非日誌，可就地更新狀態，但不得刪除條目。條目可用之欄位為 `問題`、`來源`、`發現於`（以上必填）、`處理`（已結案者必填）、`複核`、`重開`、`總核`、`關聯`、`前身`（誤刪而編號已被他筆使用之原條目，見第十章第 9 條）。`關聯` 列出相關之問題或待辦編號（如 `- **關聯**：EK-090、TD-007`），`lint_wiki.py` 檢查所列編號確實存在。
-   * **寫明誰發現、誰修正**（2026-11-27 經使用者同意）：「發現於」與每一行「處理」「複核」「總核」都要寫出代理名稱與模型，如 `Codex by OpenAI（GPT-6）`；使用者發現者寫「使用者」。子代理找到的問題，「發現於」寫「<子代理>（模型）提出，<總指揮>（模型）核對」，不得只寫登記者；「處理」寫實際動手修正者。只寫日誌時間（如 `wiki/log.md [YYYY-MM-DD HH:MM] audit`）不夠。`lint_wiki.py` 對 EK-234 以後之條目檢查；EK-233 以前之條目不回補，發現者可由所引日誌條目之「執行代理」查得。
-   * **須等使用者才能修的問題**：修正須等使用者決定、補檔或同意時，問題維持 `open`，另於 `wiki/todo.md` 開一筆 `waiting` 待辦寫明等待事項，兩邊以 `關聯` 互指；待辦解決並刪除後再修正問題，修好後結案。問題仍為 `open` 而關聯之待辦已刪除時，`lint_wiki.py` 提醒可以動手修正。
-   * **歸檔（2026-11-22 使用者同意）**：已結案（`fixed` / `wontfix`）之條目搬到 `wiki/issues/closed/<相對於 wiki/ 之檔案>`，一頁一檔（例如 `wiki/issues/closed/papers/1982-hopfield-network.md`），內容原封不動，僅相對連結換算為歸檔檔位置；`wiki/issues.md` 因此平常幾乎是空的。規則如下：
-     - 結案當下只改狀態、補「處理」行，條目留在 `wiki/issues.md`，不得自行剪貼搬移。多個代理共用工作目錄，有人剪走條目而未提交時，他人提交問題清單會被 `stage_issues.py` 擋下。
-     - 搬移一律以 `python .agents/skills/wiki-content-audit/scripts/archive_issues.py --apply --agent "<代理名稱>"` 一次完成：本機須與遠端一致，`wiki/issues.md` 與 `wiki/issues/` 須無任何未提交修改（否則拒絕執行），只搬 HEAD 版已結案者，寫檔後立即提交推送，提交不寫日誌。由總指揮或使用者指定之代理於一批工作完成後執行；`lint_wiki.py` 於已結案未歸檔條目達 10 筆時提醒；平行 worktree 中不得執行。
-     - 歸檔只追加，已歸檔條目不再修改（唯一例外：所連檔案改名致連結失效時，可更新連結路徑），歸檔檔不得含 `open`。同一處再出問題時另開新編號，並加一行 `- **關聯**：EK-NNN` 指向舊條目。
-     - 查核、修正或撰寫卡片前，以 `issues_for.py <slug>` 讀本頁未結問題與已歸檔之舊紀錄，不讀整份問題清單。頁面改名時保留轉介檔，歸檔檔留在舊路徑，`issues_for.py` 順著轉介檔一併列出。
+   * 修正時將狀態改為 `fixed`，並追加一行 `- **處理**：日期、執行代理、修正方式`。問題清單非日誌，可就地更新狀態，但不得刪除條目。可用欄位為 `問題`、`來源`、`發現於`（以上必填）、`處理`（已結案者必填）、`複核`、`重開`、`總核`、`關聯`（相關之問題或待辦編號）、`前身`（見第十章第 9 條）。
+   * **寫明誰發現、誰修正**（2026-11-27 經使用者同意）：「發現於」與每一行「處理」「複核」「總核」都寫出代理名稱與模型（如 `Codex by OpenAI（GPT-6）`），使用者發現者寫「使用者」；子代理找到者寫「<子代理>（模型）提出，<總指揮>（模型）核對」。`lint_wiki.py` 對 EK-234 以後之條目檢查。
+   * **須等使用者才能修的問題**：問題維持 `open`，另於 `wiki/todo.md` 開一筆 `waiting` 待辦，兩邊以「關聯」互指；待辦解決後再修正問題並結案。
+   * **歸檔**（2026-11-22 使用者同意）：已結案條目一頁一檔搬到 `wiki/issues/closed/<相對於 wiki/ 之檔案>`。結案當下只改狀態、補「處理」行，不得自行剪貼搬移；搬移只能由 `archive_issues.py` 一次完成，歸檔只追加，同一處再出問題時另開新編號並以「關聯」指向舊條目。查某頁之問題與歷史以 `issues_for.py <slug>` 取得，不讀整份問題清單。細則見 `wiki-content-audit`。
    * 頁面最後一筆 `open` 問題修正後，同步將 `verification` 改為 `partial`（或於證據表完成後改為 `verified`）。
 
 3. **證據表 `wiki/evidence/<slug>.md`**：每頁一檔，slug 與論文頁或概念頁檔名相同，格式如下：
@@ -404,9 +346,8 @@ verification: "unverified"    # 內容核實狀態，同論文頁（見第七章
    ```
    * 「類型」取 `wiki-content-audit` 之五類：本篇研究結果、後續研究、作者解釋、依原文數據計算、Wiki 詮釋。
    * 證據表只收強主張（數值、公式、「首次／證明／導致」等斷言、後續成果歸屬、臨床或監管狀態），敘事性背景句無須逐句列入。
-   * 數值須逐一寫出並附表列與欄位，不得只寫「表 N 各數值」；論文頁每一條區塊公式須登記原文式號或頁碼，原文沒有的公式不得以區塊公式呈現（細則見 `wiki-content-audit` 寫作模式第 2、3 步）。`verified` 只代表當時已逐項核對，之後撰寫卡片者仍須回原文抽查（`paper-card-writer` 第二節第 17 條）。
-   * **方法步驟逐步登記**（2026-11-27 經使用者同意）：Card 3（我的關注論文為 03）之每個方法步驟一列，「位置」寫 `方法-N`，「主張」附 `〔原文：…〕` 照抄原文用詞；作者列為未來工作者另列「未來工作」並附 `〔關鍵詞：…〕`。卡片步驟行尾以 `〔方法-N〕` 指到該列，由 `check_cards.py` 比對名詞，並經他模型方法定向審查（`paper-card-writer` 之 `references/file-format.md` 第八節）。
-   * **「位置」寫齊、後續研究與獎項附出處**（2026-11-27 經使用者同意）：一列被哪幾張卡用到，「位置」就寫哪幾張；Card 5 每筆後續研究附 DOI；獎項登記官方來源（得獎者不一定是本篇作者）。新卡片之強斷言、Card 4 數字與 Card 5 里程碑只與位置對應本卡之列比對（`paper-card-writer` 之 `references/file-format.md` 第九節）。
+   * 數值須逐一寫出並附表列與欄位；論文頁每一條區塊公式須登記原文式號或頁碼，原文沒有的公式不得以區塊公式呈現（`wiki-content-audit` 寫作模式第 2、3 步）。`verified` 只代表當時已逐項核對，之後撰寫卡片者仍須回原文抽查。
+   * **方法步驟與位置**（2026-11-27 經使用者同意）：Card 3（我的關注論文為 03）之每個方法步驟一列（「位置」寫 `方法-N`，附原文用詞），卡片以 `〔方法-N〕` 指到該列；「位置」寫齊被哪幾張卡用到，Card 5 後續研究附 DOI，獎項登記官方來源。寫法與機械檢查見 `paper-card-writer` 之 `references/file-format.md` 第八、九節。
 
 ### 5. 待辦清單 `wiki/todo.md`
 登記尚未完成之工作：交接事項、做到一半的任務、須等使用者確認才能動工的工作。各檔分工如下，不得混記：
@@ -485,12 +426,7 @@ verification: "unverified"    # 內容核實狀態，同論文頁（見第七章
 6. **寫入日誌即提交（Log Implies Commit）**：追加自己的日誌條目後，須在同一回合內提交並推送；細則見第六章第 5 節。
 7. **工具鏈**：版控一律以 `git-sync-guardian` 之腳本操作（`status`、`sync`、`safe_commit_push` 皆有 Python 與 Bash 版，Windows PowerShell 或沙盒環境優先用 `.py`）。`safe_commit_push` 須明確列出倉庫內單一相對檔案路徑並以 `--agent` 指定執行代理，只在 `main` 且 fetch 成功後才暫存與提交。
 
-8. **「平行 worktree 作業（Parallel Worktrees）」**（2026-11-15 經使用者同意）：
-   - 總指揮（目前為使用者 Mac 上之 Claude Code，依 `subagent-dispatch`）可讓多個會改檔的代理同時工作，例如同時收錄數篇論文。每個代理各用一個由該 Skill 之 `worktree.sh create` 建立之獨立 worktree（detached，不開分支），不在主倉庫工作目錄內改檔。`raw/` 與 `.venv-mineru` 以符號連結指向主倉庫那份，`raw/` 仍依第五章唯讀。
-   - **動工前劃分檔案歸屬**，寫入任務書：每個代理只能改自己那篇之 `wiki/papers/<slug>.md`、`wiki/evidence/<slug>.md`、`wiki/cards/<slug>.md`、`web/papers/<slug>/`，以及任務書指名之新概念頁。其餘皆為共用檔案，由總指揮負責：`wiki/log.md`、`wiki/issues.md`（含 `wiki/issues/closed/`）、`wiki/todo.md`、`wiki/index.md`、既有概念頁、`web/index.html`、他篇論文頁（含因卡片編號後移而需重建者）、`raw/my-focus/my-index.md`。代理為了驗證而在 worktree 中重建首頁等共用檔案無妨，但這些改動不收回。
-   - **worktree 內不提交、不推送、不寫日誌**；`safe_commit_push` 只能在 `main` 執行，於 detached worktree 中本即無法提交。代理要登記之問題或待辦寫在回覆中，不直接改 `wiki/issues.md`、`wiki/todo.md`；編號由總指揮於收回時統一分配。
-   - **收回與提交**：外圈查核通過後，總指揮以 `worktree.sh harvest --apply` 把歸屬內之改動套回主倉庫工作目錄（主倉庫同一檔有他人未提交之修改或補丁套不上時，腳本拒絕套用）；共用檔案之改動另存補丁，由總指揮逐項判斷後手動處理。之後逐篇完成概念頁與索引、首頁重建、編號後移之他篇論文頁重建，並依第 5、6 條一篇一個提交、一筆日誌，不得把多篇合併為一個提交。
-   - **子代理參與的紀錄**（2026-11-27 經使用者同意）：留言板只是即時進度，不作紀錄。紀錄留在兩處：（1）收回後該篇之日誌條目，逐一列出參與的子代理、模型、角色（作者或審查者）、輪數與找到的問題編號；（2）子代理找到且確實改動內容之問題，登記於 `wiki/issues.md`，「發現於」寫明提出者與核對者（第七章第 4 節）。子代理不各自寫日誌。
+8. （本條原為「平行 worktree 作業」，2026-12-04 經使用者同意移除；編號保留，以免第 9 條之既有引用失效。）
 
 9. **「撤回工作不刪紀錄（Undo Without Erasing Records）」**（2026-11-22 經使用者同意）：
    - 要撤回一次收錄或修改時，不得以 `git revert`、`git reset`、`git checkout <舊提交> -- <檔案>` 等方式回退整個提交或整份共用檔。只撤回內容檔（論文頁、證據表、卡片檔、網頁等）；`wiki/log.md`、`wiki/issues.md`（含 `wiki/issues/closed/`）、`wiki/todo.md` 一律保留，另追加一筆日誌寫明撤回範圍與原因，相關問題改狀態或另開新條目，不刪除。

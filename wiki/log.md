@@ -2866,3 +2866,15 @@
   - [DESIGN.md](../DESIGN.md)（69,518 → 52,448 bytes）：第十章改為指向 HISTORY.md；第一章新增參考來源表；第七章新增基礎畫布與文字色表及微光、邊框說明；第五章第 3 節改名「公式外觀」並收入防溢出與卡片公式框規則；第五章開頭與第二節之 AGENTS.md 引用同步。
   - [README.md](../README.md) 目錄樹與「規則迭代」加入 HISTORY.md；`paper-card-writer` 之 `verify_page.js` 註解改指 DESIGN.md 第五章第 3 節。
   - 驗證：`lint_wiki.py` ERROR 0（WARN 21，與本次無關）；`build_home.py --check` 一致；`tools/tests` 41 項通過；四份文件之相對連結皆存在、無表情符號。完成 TD-034、TD-035。
+
+## [2026-12-04 20:43] rule | AGENTS.md 第二輪精簡，移除第十章第 8 條平行 worktree 條文 | 全域
+- **執行代理**：Claude Code by Anthropic
+- **模型版本**：Claude Opus 5.5
+- **具體變更**：依使用者指示，第十章第 8 條直接移除，其餘照第二輪清單處理；[AGENTS.md](../AGENTS.md) 由 61,837 減為約 49,600 bytes。
+  - 第四章目錄樹改為三層對照表，完整目錄樹只留 [README.md](../README.md)（補上 `raw/my-focus/`、`theme.css`、`starmap.css`、`starmap.js` 與「勿手改」標註）。
+  - 第六章開頭之 Skill 一覽與入口速查合為「Skill 一覽與工作入口」一張表，入口速查改為指向此表；`.claude/skills/` 轉介檔所指「第六章開頭之 Skill 一覽」仍有效。
+  - 第六章第 3 節 Lint 十二條改為一行一條並標明由 `lint_wiki.py`、`crossref_check.py`、`check_cards.py` 或人工檢查，編號不變。
+  - 第七章第 1 節 `card_line`、`venue_short` 與第 4 節問題欄位、歸檔、方法步驟登記與位置比對縮為要點，細則指向 `paper-card-writer`、`wiki-content-audit`。
+  - 第十章第 8 條移除，編號保留，以免第 9 條之引用失效；其中「子代理參與之紀錄」與 worktree 無關，移至第六章第 5 節。`paper-pipeline`、`paper-card-writer` 之平行 worktree 例外改指使用者層級 `subagent-dispatch`；使用者層級該 Skill（不在本倉庫）之兩處舊引用同步改寫。
+  - [HISTORY.md](../HISTORY.md) 第一部分追加本次經過。
+  - 驗證：`lint_wiki.py` ERROR 0（WARN 21，與本次無關）；`check_cards.py` ERROR 0；`build_home.py --check` 一致；`tools/tests` 通過；AGENTS.md、README.md 連結皆存在、無表情符號。

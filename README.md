@@ -100,7 +100,8 @@ Epoch-Kairos/
 ├── .agents/skills/            # 作業技能正本（收錄、查核、寫卡、PDF 解析、翻譯、版控）
 ├── .claude/skills/            # 供 Claude Code 載入之轉介檔（指向 .agents/skills/ 正本）
 ├── .github/workflows/         # GitHub Pages 自動發布（pages.yml）
-├── raw/                       # 原始層：獨立私有倉庫 Mine-RAW，本倉庫不追蹤
+├── raw/                       # 原始層：獨立私有倉庫 Mine-RAW，本倉庫不追蹤；AI 唯讀
+│   └── my-focus/              # 使用者關注之研究資料（含私有索引 my-index.md）
 ├── wiki/                      # 知識層
 │   ├── index.md               # 內容總目錄（依年份與學科）
 │   ├── log.md                 # 操作日誌（只追加，逐筆署名執行代理與模型版本）
@@ -120,9 +121,12 @@ Epoch-Kairos/
 │   └── tests/                 # 回歸測試
 ├── docs/screenshots/          # README 截圖
 └── web/                       # 展示層（GitHub Pages）
-    ├── index.html             # 知識星圖首頁
-    ├── assets/                # 樣式與互動（theme.css 為色碼唯一來源）
-    ├── papers/                # 雙欄論文頁
+    ├── index.html             # 知識星圖首頁（由 build_home.py 產生，勿手改）
+    ├── assets/                # 樣式與互動
+    │   ├── css/theme.css      # 配色與全域變數（色碼唯一來源）
+    │   ├── css/starmap.css    # 首頁樣式
+    │   └── js/starmap.js      # 首頁互動
+    ├── papers/                # 雙欄論文頁（由 build_paper_prototype.py 產生，勿手改）
     └── prototypes/            # 樣稿與手機原型（不上站）
 ```
 
