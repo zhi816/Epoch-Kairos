@@ -2856,3 +2856,13 @@
   - 子代理參與：作者 Antigravity by Google DeepMind（Gemini 4 Hydrogen），第 2 輪確認外圈修正無誤、未改檔，第 3 輪依退回單修正三處；審查者 OpenCode（Hy4 Flash）第 2、3 輪皆通過，未提出問題；Claude Code by Anthropic（Claude Haiku 5.5）第 2 輪提出 2 項必改與 5 項備註、第 3 輪通過。
   - 外圈裁決（Claude Code）：回原 PDF p. 55 與 p. 63 核對，採納 Card 3 第 2 步漏條件（EK-251）與 Card 4 數字 1 缺比較對象，後者依 card-04 第二節改寫為「固定工資，職缺失業比對生產力彈性；Nash 版為 1.8」，不用審查者建議之「遠高於」；另併入兩位審查者都提過的 Card 5「Hall 延伸」無依據（EK-252）；備註中 θ 補列、中位 Nash 寫法等 3 項不採納。腳本列為越界的 wiki/issues.md、wiki/log.md 係重建 worktree 時 main 已含之前一提交，非作者改動。
   - 驗證：check_cards.py ERROR 0、WARN 0；build_paper_prototype.py ERROR 0、WARN 0；verify_page.js 桌面與手機 PASS；build_home.py --card 未變更 web/index.html；lint_wiki.py ERROR 0。
+
+## [2026-12-04 20:08] rule | 精簡 AGENTS.md 並新增 HISTORY.md 集中規則與美術演進紀錄（完成 TD-034、TD-035） | 全域
+- **執行代理**：Claude Code by Anthropic
+- **模型版本**：Claude Opus 5.5
+- **具體變更**：使用者於課程作業評分後同意照段落清單執行。章節一到十編號不變，搬走之段落原處留指向，Skill、腳本、論文頁網頁註解與日誌中之舊引用不必改寫；第八章標籤白名單表與第七章第 1 節 `focus_role`、`focus_direction` 表原地保留（`lint_wiki.py`、`build_home.py` 直接解析）。
+  - [AGENTS.md](../AGENTS.md)（73,170 → 61,837 bytes）：開頭新增「入口速查」（工作與應讀檔案對照、每次必守 7 條）；第一章參考來源移至 DESIGN.md 第一章；第二章刪去色值欄、基礎色表與霓虹備用欄，只留六學科鍵值、我的關注色與學科邊界；第三章第 3、4 條（防溢出、公式容器外觀）移至 DESIGN.md 第五章第 3 節，「不得自編公式」併入第三章開頭；第六章第 1 節改為指向 `paper-pipeline` 並保留五步之必守原則，日誌格式獨立為第六章第 5 節；第七章第 3 節之桌面與手機佈局刪去（DESIGN.md 第五章已有），六張卡縮為每張一行；第九章與他章重複之三項改為一句指向；第十章第 1 至 7 條縮為摘要並指向 `git-sync-guardian`（逐條比對該 Skill 已含全部細則），第 8、9 條保留；各段背景與第八章之白名單調整紀錄移至 HISTORY.md。第四章目錄樹新增 `HISTORY.md`。
+  - [HISTORY.md](../HISTORY.md)（新增）：第一部分規則演進 26 節，每節記問題、考慮過的做法、決定、規則位置與日誌、提交，取材自日誌之 `rule` 條目與 AGENTS.md 提交歷史，查無紀錄之做法寫「未記錄」；第二部分美術演進為 DESIGN.md 原第十章整章移入，所指章節標明為 DESIGN.md，可對應者補上提交，僅存於樣稿畫布者標「樣稿」。
+  - [DESIGN.md](../DESIGN.md)（69,518 → 52,448 bytes）：第十章改為指向 HISTORY.md；第一章新增參考來源表；第七章新增基礎畫布與文字色表及微光、邊框說明；第五章第 3 節改名「公式外觀」並收入防溢出與卡片公式框規則；第五章開頭與第二節之 AGENTS.md 引用同步。
+  - [README.md](../README.md) 目錄樹與「規則迭代」加入 HISTORY.md；`paper-card-writer` 之 `verify_page.js` 註解改指 DESIGN.md 第五章第 3 節。
+  - 驗證：`lint_wiki.py` ERROR 0（WARN 21，與本次無關）；`build_home.py --check` 一致；`tools/tests` 41 項通過；四份文件之相對連結皆存在、無表情符號。完成 TD-034、TD-035。

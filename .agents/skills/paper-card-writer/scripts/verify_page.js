@@ -130,7 +130,7 @@
     }).join('\n');
     out(!/\*\*/.test(vis) && !/\$/.test(vis), size, '未露出 ** 或 $' + (/\*\*/.test(vis) ? '（有 **）' : '') + (/\$/.test(vis) ? '（有 $）' : ''));
 
-    // 8. 長文區塊公式可水平捲動（AGENTS.md 第三章第 3 條）
+    // 8. 長文區塊公式可水平捲動（DESIGN.md 第五章第 3 節）
     const disp = [...d.querySelectorAll('.art .m-disp')];
     const noScroll = disp.filter(e => !['auto', 'scroll'].includes(W.getComputedStyle(e).overflowX));
     out(noScroll.length === 0, size, '長文區塊公式 ' + disp.length + ' 條皆可水平捲動');

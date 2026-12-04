@@ -95,6 +95,7 @@ python .agents/skills/paper-pipeline/scripts/pipeline_status.py
 Epoch-Kairos/
 ├── AGENTS.md                  # 規範層：AI 協作規則、格式標準與多 AI 版控協定
 ├── DESIGN.md                  # 美術方向紀錄（已定、暫定、待決與否決之視覺決策）
+├── HISTORY.md                 # 專案演進紀錄（規則與美術方向之演進經過）
 ├── LICENSE                    # MIT 授權
 ├── .agents/skills/            # 作業技能正本（收錄、查核、寫卡、PDF 解析、翻譯、版控）
 ├── .claude/skills/            # 供 Claude Code 載入之轉介檔（指向 .agents/skills/ 正本）
@@ -155,7 +156,7 @@ AI 代理依 [`.agents/skills/`](./.agents/skills) 中的作業技能工作，�
 
 本專案自 2026-11-04 起由多個 AI 代理在使用者指揮下協作開發，規則隨每次討論迭代，所有過程都留有可查證之紀錄（統計至 2026-11-22）：
 
-- **規則迭代**：[`AGENTS.md`](./AGENTS.md) 經 60 次提交修訂；[日誌](./wiki/log.md)中有 39 筆規範變更（`rule`）紀錄，規則條文多標有「經使用者確認」之日期。
+- **規則迭代**：[`AGENTS.md`](./AGENTS.md) 經 60 次提交修訂；[日誌](./wiki/log.md)中有 39 筆規範變更（`rule`）紀錄，規則條文多標有「經使用者確認」之日期。各條規則與美術方向之由來、討論過之做法與最後決定，依時間整理於 [`HISTORY.md`](./HISTORY.md)。
 - **多代理協作**：日誌共 372 筆，逐筆署名執行代理與模型版本。較大的工作採「子代理交叉審查數輪，再由總指揮回原文查核、退回修正」之迴圈。
   - **主要執行代理**：Claude Code（Anthropic；Claude Opus、Sonnet、Haiku、Fable）、Antigravity（Google DeepMind；Gemini 3.8 Flash、Gemini 4）、Codex（OpenAI；GPT-6）。
   - **子代理**（由總指揮派工，負責起草、交叉審查與示意圖設計）：DeepSeek Harness（DeepSeek V4.1 Flash）；經 OpenCode 與 Command Code 執行之 MiniMax M3.1 Flash、GLM-5.3 Flash、Hy4 Flash 與 Muse Spark 1.3；CodeBuddy Code（騰訊；Hy4 Preview）。

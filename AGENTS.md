@@ -7,59 +7,64 @@
 
 ---
 
-## 一、參考原型與設計來源 (Design Inspirations & References)
-本專案之資料架構與視覺風格明確參考並融合以下三個開創性設計：
+## 入口速查
 
-1. **Andrej Karpathy - LLM Wiki 架構**：
-   - 來源網址：`https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f`
-   - 核心精髓：三層資料架構（`raw/` 原始不可變來源、`wiki/` 結構化長青知識、`AGENTS.md` 代理人綱領）。
-2. **Evil Rabbit - Deimos Designer Encyclopedia**：
-   - 官方網站：`https://deimos.evilrabbit.com/`
-   - 設計收錄：`https://recent.design/i/i50sj5g-deimos-designer-encyclopedia`
-   - 核心精髓：雜誌編排級審美（Editorial Minimalism）、沉靜黑曜石底色、極細半透明邊框、精緻襯線大標題與深邃排版層次。
-3. **Shopify - Editions Fall '26 (Expo Mode)**：
-   - 官方網站：`https://www.shopify.com/editions/fall2026`
-   - 核心精髓：未來感 3D 跑道時間線（Runway Timeline）、跨學科專屬色碼微光系統（Color-Coded Sections），滾動時具備空間光影過渡。
+> 本節為索引，細則以各章與各 Skill 為準（2026-12-04 新增）。規則之由來與討論經過見 [`HISTORY.md`](./HISTORY.md)，執行工作時無須閱讀。
+
+**做什麼事，先讀什麼**
+
+| 工作 | 先讀 |
+|---|---|
+| 接手、不知從何開始 | 第六章第 4 節：`git log --oneline -10`、整份 `wiki/todo.md` |
+| 收錄或上架論文、`raw/` 出現新檔 | [`paper-pipeline`](./.agents/skills/paper-pipeline/SKILL.md)（S0 至 S10），以 `pipeline_status.py <slug>` 查進度 |
+| 撰寫、修改或查核 Wiki 內容 | [`wiki-content-audit`](./.agents/skills/wiki-content-audit/SKILL.md) 與其 `references/common-errors.md`；第七章第 4 節 |
+| 撰寫或修訂卡片、建置論文頁與卡片牆 | [`paper-card-writer`](./.agents/skills/paper-card-writer/SKILL.md)（`references/` 逐份讀完） |
+| 解析或翻譯論文 PDF | [`paper-pdf-parser`](./.agents/skills/paper-pdf-parser/SKILL.md)、[`academic-paper-translator`](./.agents/skills/academic-paper-translator/SKILL.md) |
+| 修改 `web/` 之版面、配色、字體 | [`DESIGN.md`](./DESIGN.md)（含第九章否決紀錄）與 `web/assets/css/theme.css` |
+| Frontmatter 欄位與標籤 | 第七章第 1、2 節、第八章 |
+| 寫日誌 | 第六章第 5 節 |
+| 提交、推送、同步 | [`git-sync-guardian`](./.agents/skills/git-sync-guardian/SKILL.md)；第十章 |
+
+**每次都要遵守**
+
+1. 全庫禁用表情符號（Emoji）。
+2. `raw/` 唯讀，不得覆寫、刪除或更名（第五章第 1 條）。
+3. 書目先以 Crossref 核對；`authors` 與 `laureates` 分開；本篇結果與後續他人成果分開；強主張先登記證據表（第六章第 1 節、第七章第 4 節）。
+4. `web/index.html` 與 `web/papers/` 由腳本產生，不得手改（第五章第 4 條）。
+5. 只提交自己的修改，不得 `git add -A`；提交必含推送（第十章）。
+6. 日誌標題時間以 `log_time.py` 取得並寫明代理與模型；寫入日誌即提交（第六章第 5 節）。
+7. 未經使用者確認，不得批量修改核心檔案（第九章）。
 
 ---
 
-## 二、視覺設計與高階色彩系統 (Color Design Tokens)
+## 一、參考原型與設計來源 (Design Inspirations & References)
 
-> **唯一真實來源（Single Source of Truth）**：所有色碼之實際數值一律以 [`web/assets/css/theme.css`](./web/assets/css/theme.css) 之 CSS 變數為準。本章之「參考色值」欄僅供閱讀時快速辨識，若與 `theme.css` 不一致，一律以 `theme.css` 為準。修改配色時以 `theme.css` 為主，並同步更新本表參考色值。
+本專案參考 Andrej Karpathy 之 LLM Wiki 架構（三層資料：`raw/`、`wiki/`、`AGENTS.md`，見第四、五章）、Evil Rabbit 之 Deimos Designer Encyclopedia 與 Shopify Editions Fall '26。各來源之網址與取用之處，2026-12-04 起記於 [`DESIGN.md`](./DESIGN.md) 第一章「參考來源」。
+
+---
+
+## 二、學科與色彩（Domains & Color Tokens）
+
+> **唯一真實來源（Single Source of Truth）**：所有色碼之實際數值一律以 [`web/assets/css/theme.css`](./web/assets/css/theme.css) 之 CSS 變數為準。各學科之星光色、微光、邊框、深色重點色（`--deep-*`）、霓虹備用色（`--neon-*`）與基礎畫布色之對照表，2026-12-04 起記於 [`DESIGN.md`](./DESIGN.md) 第七章，本章只留學科鍵值。修改配色時以 `theme.css` 為主，並同步更新 `DESIGN.md` 第七章。
 
 > **美術方向紀錄**：首頁、星圖、卡片、索引與「我的星系」等視覺方向之已定、暫定、待決與否決事項，統一記於 [`DESIGN.md`](./DESIGN.md)。設計或實作 `web/` 前須先閱讀該檔，且不得重提其「否決紀錄」所列方案。
 
 ### 1. 基礎畫布與文字色彩（源自 Deimos）
+見 `DESIGN.md` 第七章「基礎畫布與文字色」（`--bg-*`、`--border-*`、`--text-*`）。
 
-| 用途 | CSS 變數 | 設計意圖 | 參考色值（以 `theme.css` 為準） |
+### 2. 跨學科專屬色碼（源自 Shopify Editions）
+各學科分配專屬色碼與微光，用於首頁知識星圖、卡片標籤與公式光暈。Frontmatter 之 `domain` 欄位即取下表之鍵值：
+
+| `domain` 鍵值 | 學科範疇 | 色彩意象 | CSS 變數 |
 |---|---|---|---|
-| 背景底色 | `--bg-canvas` | 黑曜石冷灰暗黑底，深度低噪聲 | `#0B0C0E` |
-| 卡片本體 | `--bg-surface` | 高階精裝書表面，物理浮起感 | `#161618` |
-| 卡片懸浮層 | `--bg-surface-raised` | 懸停與彈出層 | `#202023` |
-| 公式容器底色 | `--bg-surface-sunken` | 深邃下沉感，承載區塊公式 | `#101012` |
-| 極細邊框 | `--border-hairline` | 1px 半透明髮絲線 | `rgba(255, 255, 255, 0.08)` |
-| 強調邊框 | `--border-strong` | 區塊分隔與聚焦 | `rgba(255, 255, 255, 0.16)` |
-| 懸停邊框 | `--border-hover` | 滑鼠懸停回饋 | `rgba(255, 255, 255, 0.28)` |
-| 標題文字 | `--text-primary` | 柔和象牙白，高易讀性 | `#EDEDED` |
-| 次要文字 | `--text-muted` | 內文輔助資訊 | `#8E8E93` |
-| 極淡標籤 | `--text-subtle` | 後設資料與標籤 | `#55555A` |
-| 反白文字 | `--text-inverted` | 置於亮色底之文字 | `#0B0C0E` |
+| `bio` | 生醫與生命科技 | 冷翠綠 | `--color-bio` / `--glow-bio` / `--border-bio` / `--deep-bio` |
+| `ai` | 人工智慧、計算與數學 | 電能青 | `--color-ai` / `--glow-ai` / `--border-ai` / `--deep-ai` |
+| `physics` | 物理、天文與地球科學 | 宇宙紫 | `--color-physics` / `--glow-physics` / `--border-physics` / `--deep-physics` |
+| `econ` | 宏觀經濟與治理 | 香檳金 | `--color-econ` / `--glow-econ` / `--border-econ` / `--deep-econ` |
+| `chem` | 化學、材料與能源 | 珊瑚橙 | `--color-chem` / `--glow-chem` / `--border-chem` / `--deep-chem` |
+| `human` | 語言、心理與社會 | 玫瑰粉 | `--color-human` / `--glow-human` / `--border-human` / `--deep-human` |
 
-### 2. 跨學科專屬色碼微光系統（源自 Shopify Editions）
-各學科分配專屬色碼與微光（Glow），用於首頁知識星圖、卡片標籤與公式光暈。Frontmatter 之 `domain` 欄位即取下表之鍵值：
-
-> **2026-11-09 起改用柔和「星光色」**（經使用者確認，見 [`DESIGN.md`](./DESIGN.md) 第七章）：`--color-*`、`--glow-*`、`--border-*` 取星光色；原霓虹色保留於 `theme.css` 之備用變數 `--neon-color-*`、`--neon-glow-*`、`--neon-border-*`，切回時將前者改指向後者即可。`human` 之星光色與十字形為暫定。
-
-| `domain` 鍵值 | 學科範疇 | 色彩意象 | CSS 變數 | 參考色值：星光色，現行（以 `theme.css` 為準） | 深色重點色（`--deep-*`，卡組丁） | 霓虹色（備用 `--neon-*`） |
-|---|---|---|---|---|---|---|
-| `bio` | 生醫與生命科技 | 冷翠綠 | `--color-bio` / `--glow-bio` / `--border-bio` / `--deep-bio` | `#9BDCB1` / `rgba(155, 220, 177, 0.16)` / `rgba(155, 220, 177, 0.35)` | `#1A4F2C` | `#00E599` / `rgba(0, 229, 153, 0.16)` / `rgba(0, 229, 153, 0.35)` |
-| `ai` | 人工智慧、計算與數學 | 電能青 | `--color-ai` / `--glow-ai` / `--border-ai` / `--deep-ai` | `#8FD5FD` / `rgba(143, 213, 253, 0.16)` / `rgba(143, 213, 253, 0.35)` | `#204960` | `#00F0FF` / `rgba(0, 240, 255, 0.16)` / `rgba(0, 240, 255, 0.35)` |
-| `physics` | 物理、天文與地球科學 | 宇宙紫 | `--color-physics` / `--glow-physics` / `--border-physics` / `--deep-physics` | `#D3BEFD` / `rgba(211, 190, 253, 0.20)` / `rgba(211, 190, 253, 0.40)` | `#4D2E8B` | `#8B5CF6` / `rgba(139, 92, 246, 0.20)` / `rgba(139, 92, 246, 0.40)` |
-| `econ` | 宏觀經濟與治理 | 香檳金 | `--color-econ` / `--glow-econ` / `--border-econ` / `--deep-econ` | `#E6C686` / `rgba(230, 198, 134, 0.16)` / `rgba(230, 198, 134, 0.35)` | `#53401C` | `#FFB800` / `rgba(255, 184, 0, 0.16)` / `rgba(255, 184, 0, 0.35)` |
-| `chem` | 化學、材料與能源 | 珊瑚橙 | `--color-chem` / `--glow-chem` / `--border-chem` / `--deep-chem` | `#FFB6A3` / `rgba(255, 182, 163, 0.16)` / `rgba(255, 182, 163, 0.35)` | `#693123` | `#FF5722` / `rgba(255, 87, 34, 0.16)` / `rgba(255, 87, 34, 0.35)` |
-| `human` | 語言、心理與社會 | 玫瑰粉 | `--color-human` / `--glow-human` / `--border-human` / `--deep-human` | `#F2B3D6` / `rgba(242, 179, 214, 0.16)` / `rgba(242, 179, 214, 0.35)` | `#6D244D` | `#FF4FD8` / `rgba(255, 79, 216, 0.16)` / `rgba(255, 79, 216, 0.35)` |
-
-> **我的關注卡片色**：`my_focus: true` 之論文，首頁卡片牆、我的星系星圖與索引、論文頁 Card 1 至 6 與長文重點色不分學科，一律用 `--color-focus`（參考色值 `#5AAEFF` 晴空藍，暫定；原暖灰 `#CDC6BB`、青碧 `#3CC8B4`），卡內深色重點色用 `--deep-focus`（`#162D42`）（2026-11-19 使用者選定，見 [`DESIGN.md`](./DESIGN.md) 第二章第 3 節）。`focus` 不是 `domain` 鍵值，不得填入 Frontmatter。
+> **我的關注卡片色**：`my_focus: true` 之論文，首頁卡片牆、我的星系星圖與索引、論文頁 Card 1 至 6 與長文重點色不分學科，一律用 `--color-focus`，卡內深色重點色用 `--deep-focus`（2026-11-19 使用者選定，色值見 `DESIGN.md` 第二章第 3 節與第七章）。`focus` 不是 `domain` 鍵值，不得填入 Frontmatter。
 
 > **學科邊界**：`ai` 含純數學與計算理論；`physics` 含地球科學與氣候物理（生態與生物多樣性歸 `bio`、氣候政策歸 `econ`、能源技術歸 `chem`）；`human` 收語言學、心理與行為、社會與文化研究（研究大腦機制之神經科學仍歸 `bio`，經濟學、政治與治理仍歸 `econ`）。條目同時涉及多個學科時，`domain` 取其主要研究方法與貢獻所在，其餘以 `domain_tags` 跨色系標註。
 
@@ -67,7 +72,7 @@
 
 ## 三、LaTeX 數學與物理公式極致適配準則 (LaTeX Mathematical Excellence Standard)
 
-> **最高優先級核心技術指標**：本知識庫以「完美適配 LaTeX 數學/物理/工程符號」為絕對重點。全站一律採用標準 KaTeX 向量排版，嚴禁使用低解析度圖片替代公式。
+> **最高優先級核心技術指標**：本知識庫以「完美適配 LaTeX 數學/物理/工程符號」為絕對重點。全站一律採用標準 KaTeX 向量排版，嚴禁使用低解析度圖片替代公式。 原文沒有公式的研究不得為了湊公式而自編（見第七章第 3 節 Card 3 之例外）。
 
 1. **行內公式 (Inline Math)**：
    - 採用單錢字號 `$...$` 封裝（例如：能量動量關係 `$E^2 = p^2 c^2 + m^2 c^4$`）。
@@ -77,12 +82,9 @@
 2. **區塊公式 (Display Block Math)**：
    - 採用雙錢字號 `$$...$$` 獨立成段展示（例如：膜電位 Hodgkin-Huxley 微分方程、Transformer 自注意力權重矩陣）。
    - 水平垂直居中展示，字型清晰平滑。
-3. **3:4 豎版圖卡與行動端防溢出 (Responsive Math Container)**：
-   - 前端樣式強制對公式容器設定 `overflow-x: auto; -webkit-overflow-scrolling: touch;`，在手機窄螢幕與 3:4 豎版圖卡中提供平滑水平捲動，絕對不破版、不截斷。
    - 長公式強制使用 `\begin{aligned} ... \end{aligned}` 進行等號對齊與斷行。
-4. **視覺微光整合 (Editorial Math Aesthetics)**：
-   - 3:4 知識圖卡內之區塊公式容器採用 `--bg-surface-sunken`（參考色值 `#101012`，見第二章第 1 節）深邃黑曜石背景，並施加對應學科專屬微光或細框（如物理紫、生醫綠），營造高階學術期刊特寫感。
-   - 論文頁右側長文之區塊公式不加容器外觀（無底色、邊框與微光），直接置中排版，以免打斷閱讀；第 3 條之水平捲動防溢出仍適用（2026-11-09 使用者確認，見 [`DESIGN.md`](./DESIGN.md) 第五章第 3 節）。
+3. **網頁防溢出 (Responsive Math Container)**：公式容器之水平捲動設定，2026-12-04 起記於 [`DESIGN.md`](./DESIGN.md) 第五章第 3 節。
+4. **公式容器外觀 (Editorial Math Aesthetics)**：卡片內公式框之深色下沉底與學科微光、長文公式不加框，2026-12-04 起記於 `DESIGN.md` 第五章第 3 節。
 
 ---
 
@@ -95,6 +97,7 @@ Epoch-Kairos/
 ├── AGENTS.md                  # 【第三層：Schema】本規範文件，指導 AI 如何維護與擴充知識庫
 ├── README.md                  # 專案介紹與 GitHub Pages 瀏覽入口說明
 ├── DESIGN.md                  # 美術方向紀錄（已定、待決與否決之視覺決策）
+├── HISTORY.md                 # 專案演進紀錄（規則與美術之演進經過；不隨對話載入，現行規則仍以本檔與 DESIGN.md 為準）
 ├── .agents/skills/            # 專屬 Skill 正本（見第六章開頭之 Skill 一覽）
 ├── .claude/skills/            # 供 Claude Code 載入之轉介檔，內容指向 .agents/skills/ 正本
 ├── .github/workflows/pages.yml # GitHub Pages 自動發布（web/ 有變動之推送觸發；web/prototypes/ 不上站）
@@ -179,35 +182,16 @@ AI 在協作時，必須嚴格遵循以下四大標準作業程序（SOP）：
 > | `subagent-dispatch`（使用者層級，不在本倉庫） | 僅 Claude Code 於使用者的 Mac 上擔任總指揮時使用，正本位於該機之 `~/.claude/skills/subagent-dispatch/`，其他 AI 與其他機器讀不到，亦無須讀取。Claude Code 可能依此把工作派給本機的外部命令列代理（Antigravity Gemini、OpenCode 之 MiniMax、GLM、DeepSeek、Codex 等），並採「子代理交叉驗證數輪，再由總指揮回原文查核、退回修正」之迴圈，故提交、日誌與問題清單之處理紀錄可能出現子代理署名。子代理仍須遵守本檔全部規範（第五章 `raw/` 唯讀、第九章日誌身分標註、第十章只提交自己的修改）；其結論由總指揮核對後才算完成。多個代理同時改檔時，一律依第十章第 8 條各用獨立 worktree |
 
 ### 1. Ingest（收錄新來源）
-當使用者在 `raw/` 放入新文件或指令收錄一篇論文時，AI 必須依 [`paper-pipeline`](./.agents/skills/paper-pipeline/SKILL.md) 之 S0 至 S10 逐步執行，每一步以其完成條件之指令確認後才進下一步；`python .agents/skills/paper-pipeline/scripts/pipeline_status.py <slug>` 九步皆 OK 才算收錄完成。以下 5 個步驟為該流程之摘要：
-1. **讀取來源**：分析原始文本，提取核心命題、年代、期刊/榮譽、以及作者團隊。
-   * **事實核驗為前置強制步驟**：凡有 DOI 者，一律先以 Crossref API（`https://api.crossref.org/works/<DOI>`）核對發表年份、作者名單、期刊名稱與卷期頁碼，嚴禁僅憑記憶或原始檔名推定年份。
+當使用者在 `raw/` 放入新文件或指令收錄一篇論文時，AI 必須依 [`paper-pipeline`](./.agents/skills/paper-pipeline/SKILL.md) 之 S0 至 S10 逐步執行，每一步以其完成條件之指令確認後才進下一步；`python .agents/skills/paper-pipeline/scripts/pipeline_status.py <slug>` 九步皆 OK 才算收錄完成。各步之做法、產出檔案與完成條件以該 Skill 為準；以下 5 步只列不可省略之原則（2026-12-04 起刪去與 Skill 重複之說明）：
+1. **讀取來源與核驗**：
+   * **事實核驗為前置強制步驟**：凡有 DOI 者，一律先以 Crossref API（`https://api.crossref.org/works/<DOI>`）核對發表年份、作者名單、期刊名稱與卷期頁碼，可執行 `python .agents/skills/wiki-content-audit/scripts/crossref_check.py <slug>`；嚴禁僅憑記憶或原始檔名推定年份。
    * **作者與得獎者必須分離**：`authors` 僅記載該篇論文之實際作者；獎項得獎者另記於 `laureates`，嚴禁混寫（諾貝爾獎常表彰一系列工作，得獎者未必為某單篇之作者）。
-   * **證據歸屬必須分離**：撰寫決定性數據時，須嚴格區分「本篇論文之實驗結果」與「後續他人延伸成果」，後者必須逐筆標註原始出處與年份。
-   * **起草前先建證據表**：依 `wiki-content-audit` 寫作模式，將要寫的強主張（數值、公式、「首次／證明／導致」等斷言、後續成果歸屬）逐條對應至第一手來源之頁碼、表或圖，存為 `wiki/evidence/<slug>.md`（格式見第七章第 4 節）。以原文為準，不得以 `raw/` 中之中文譯本作為證據。
-   * **書目以腳本核對**：Crossref 核驗可執行 `python .agents/skills/wiki-content-audit/scripts/crossref_check.py <slug>`。
-2. **撰寫論文頁**：檔案命名一律以論文實際發表年份（`paper_year`）為前綴：`wiki/papers/YYYY-<slug>.md`（例如 2005 年發表、2026 年獲獎之光遺傳學，檔名為 `2005-optogenetics.md`）。若獲獎年份不同，則在 Frontmatter 中以 `award_year` 與 `honor` 完整標註，並由 `timeline_year` 決定其在前台時間線之位置。
-3. **萃取/關聯概念**：檢查是否觸及跨領域概念（如同時涉及 AI 與結構生物學），同步更新或建立 `wiki/concepts/<concept>.md`（Frontmatter 依第七章第 2 節），並將本篇檔名登記於該概念頁之 `papers` 欄位。
-4. **編譯網頁成果**：
-   * **先寫卡片文字**：依 `paper-card-writer` 撰寫 `wiki/cards/<slug>.md`（封面斷行、導語、Card 2–6 與 Card 3 示意圖），執行 `python .agents/skills/paper-card-writer/scripts/check_cards.py <slug>`，ERROR 須為 0。卡片上的數字只能取自證據表，公式只能取自論文頁。
-   * **建置論文頁並驗證**：執行 `python tools/build_paper_prototype.py <slug>`，產生 `web/papers/<slug>/index.html`（`<slug>` 即含年份前綴之論文頁檔名；左側 3:4 知識圖卡，右側 KaTeX 長文），自我檢查 ERROR 須為 0；有瀏覽器工具者再以 `verify_page.js` 驗證桌面與手機版面（`paper-card-writer` 第五節第 7 步）。產生後將論文頁 `status` 改為 `published`。2026-11-10 起原型即正式論文頁，輸出由 `web/prototypes/paper-v1/` 移至 `web/papers/`（使用者決定）。
-   * 執行 `python tools/build_home.py --card <slug>` 重建首頁 `web/index.html`，新論文即依 Frontmatter（`domain`、`domain_tags`、`concepts`、`card_line`、雙年份與 `my_focus` 等欄位）出現在知識星圖或我的星系，其封面卡出現在卡片牆；卡片牆只收已提交之卡片檔，`--card` 帶入自己這篇尚未提交之卡片檔。有瀏覽器工具者以 `verify_wall.js` 驗證（`paper-card-writer` 第五節第 7-2 步）。不得手改 `web/index.html`。
-5. **更新索引與日誌**：
-   * 群星論文（`my_focus: false`）於 `wiki/index.md` 登記摘要與連結；我的關注論文（`my_focus: true`）改登記於私有倉庫 `raw/my-focus/my-index.md`（不公開列於 `wiki/index.md`）。
-   * 寫日誌前執行 `python .agents/skills/wiki-content-audit/scripts/lint_wiki.py`，錯誤（ERROR）須全數排除後才可提交。
-   * 在 `wiki/log.md` 結尾追加一筆符合規範之紀錄，**第一條與第二條必須明確寫清 AI 身分名稱與底層模型版本型號**：
-     ```markdown
-     ## [YYYY-MM-DD HH:MM] <動作> | <標題> | <領域標籤>
-     - **執行代理**：<AI 名稱與所屬機構>（例如：Claude Code by Anthropic）
-     - **模型版本**：<底層 LLM 型號與版本>（例如：Claude Opus 5）
-     - **具體變更**：<簡述操作要點與產出檔案>
-     ```
-   * **標題第三段（`<領域標籤>`）**：操作對象為單一論文或概念頁時，填其 `domain_tags`（須取自第八章白名單，以空格分隔）；涉及多個條目或全庫之操作（如 `init`、`config`、`rule`、`audit`、`lint`、`git`）一律填 `全域`，不得改用 `多領域` 等其他寫法。本規則於 2026-11-08 合併入 main 後生效；此前之條目（含於其他分支並行寫入者）缺漏第三段、使用 `多領域` 或白名單外標籤者維持原樣，不回溯修改，以維持日誌 append-only 之完整性。
-   * **動作類型（`<動作>`）一律取自下列詞彙**，不得自創：
-     `init`（初始化）、`ingest`（收錄新來源）、`query`（綜述檢索）、`lint`（健康檢查）、`audit`（規範審查）、`fix`（錯誤修正）、`rule`（規範變更）、`design`（視覺設計）、`math`（公式修訂）、`update`（內容更新）、`config`（組態變更）、`git`（版本控管）。
-   * **標題時間一律以指令取得，嚴禁憑估計或記憶填寫**：寫入標題前先執行 `python .agents/skills/git-sync-guardian/scripts/log_time.py`，將輸出之臺北時間（UTC+8，格式 `YYYY-MM-DD HH:MM`）原樣填入 `## [...]`。此腳本不受本機時區影響，Windows、macOS 與雲端環境皆適用。`stage_log.py` 會擋下晚於現在 5 分鐘以上、或早於現在 60 分鐘以上之自己的新條目（後者僅於推送失敗後重試等情形，可以 `--allow-stale-log` 放行）。背景：2026-11-09 曾有代理憑估計把 09:26 寫成 09:42，只能另追加更正條目。
-   * **日誌連結一律使用相對路徑**，嚴禁寫入 `file:///C:/...` 等本機絕對路徑，以確保在 GitHub 與他台機器上皆不失效。
-   * **寫入日誌即提交**：日誌條目代表一項工作已完成。追加自己的條目後，須在同一回合內依第十章以 `safe_commit_push.sh` 提交並推送該條目與本項工作修改的檔案，無須等待使用者另行指示（使用者明確要求暫緩時除外）。工作尚未完成、或使用者要求先不提交時，先不寫日誌；需記下進度或交接者，登記於 `wiki/todo.md`（見本章第 4 節）。寫入一律追加於檔尾，不得讀取後整檔覆寫，亦不得改動他人條目。
+   * **證據歸屬必須分離**：須嚴格區分「本篇論文之實驗結果」與「後續他人延伸成果」，後者必須逐筆標註原始出處與年份。
+   * **起草前先建證據表**：依 `wiki-content-audit` 寫作模式，將強主張逐條對應至第一手來源之頁碼、表或圖，存為 `wiki/evidence/<slug>.md`（第七章第 4 節）。以原文為準，不得以 `raw/` 中之中文譯本作為證據。
+2. **撰寫論文頁**：檔名一律以論文實際發表年份（`paper_year`）為前綴：`wiki/papers/YYYY-<slug>.md`（如 2005 年發表、2026 年獲獎之光遺傳學為 `2005-optogenetics.md`）；獲獎年份以 `award_year`、`honor`、`timeline_year` 標註（第七章第 1 節）。
+3. **萃取/關聯概念**：觸及跨領域概念時，同步更新或建立 `wiki/concepts/<concept>.md`，並於論文頁 `concepts` 與概念頁 `papers` 雙向登記（第七章第 2 節）。
+4. **編譯網頁成果**：先依 `paper-card-writer` 寫卡片檔（卡片上的數字只能取自證據表，公式只能取自論文頁），再以 `python tools/build_paper_prototype.py <slug>` 產生 `web/papers/<slug>/index.html`、以 `python tools/build_home.py --card <slug>` 重建首頁，兩者皆依該 Skill 驗證；產生後論文頁 `status` 改為 `published`。不得手改 `web/index.html` 與 `web/papers/`。
+5. **更新索引與日誌**：群星論文（`my_focus: false`）於 `wiki/index.md` 登記；我的關注論文（`my_focus: true`）改登記於私有倉庫 `raw/my-focus/my-index.md`，不公開列於 `wiki/index.md`。`python .agents/skills/wiki-content-audit/scripts/lint_wiki.py` 之 ERROR 全數排除後，依本章第 5 節寫日誌並提交。
 
 ### 2. Query（知識綜合檢索）
 當使用者針對知識庫提問時：
@@ -243,7 +227,21 @@ AI 在協作時，必須嚴格遵循以下四大標準作業程序（SOP）：
 3. **交接寫入待辦，不寫入日誌**：工作做到一半、需要他人接手，或須等使用者確認才能動工時，登記於 `wiki/todo.md`（格式見第七章第 5 節），不得以日誌條目充當交接清單。完成時刪除該條目，並於當次日誌條目寫明編號（例如「完成 TD-003」）。
 4. **讀檔編碼**：全庫文字檔一律為 UTF-8（無 BOM）。Windows PowerShell 5.1 之 `Get-Content` 預設以系統碼頁讀檔，須加 `-Encoding UTF8`，否則中文顯示為亂碼；以行數截尾（`tail -n`、`Get-Content -Tail`）亦會切在條目中間，讀日誌一律改用 `log_tail.py`。
 
-> 背景：2026-11-09 日誌已達 1,059 行、124 筆，且曾以日誌條目充當交接清單（[2026-11-08 22:06] 一筆列出待確認事項與工作順序），接手者須讀入大量歷史才能找到待辦，已被取代之舊決策亦可能被誤當現行指示。
+### 5. 日誌格式（`wiki/log.md`）
+日誌記錄已完成之工作，只追加、只寫不讀（本章第 4 節）。2026-12-04 自原 Ingest 第 5 步獨立成節，任何工作寫日誌皆依本節：
+* 在 `wiki/log.md` 結尾追加一筆紀錄，**第一條與第二條必須明確寫清 AI 身分名稱與底層模型版本型號**：
+  ```markdown
+  ## [YYYY-MM-DD HH:MM] <動作> | <標題> | <領域標籤>
+  - **執行代理**：<AI 名稱與所屬機構>（例如：Claude Code by Anthropic）
+  - **模型版本**：<底層 LLM 型號與版本>（例如：Claude Opus 5）
+  - **具體變更**：<簡述操作要點與產出檔案>
+  ```
+* **標題第三段（`<領域標籤>`）**：操作對象為單一論文或概念頁時，填其 `domain_tags`（須取自第八章白名單，以空格分隔）；涉及多個條目或全庫之操作（如 `init`、`config`、`rule`、`audit`、`lint`、`git`）一律填 `全域`，不得改用 `多領域` 等其他寫法。本規則於 2026-11-08 合併入 main 後生效；此前之條目（含於其他分支並行寫入者）缺漏第三段、使用 `多領域` 或白名單外標籤者維持原樣，不回溯修改，以維持日誌 append-only 之完整性。
+* **動作類型（`<動作>`）一律取自下列詞彙**，不得自創：
+  `init`（初始化）、`ingest`（收錄新來源）、`query`（綜述檢索）、`lint`（健康檢查）、`audit`（規範審查）、`fix`（錯誤修正）、`rule`（規範變更）、`design`（視覺設計）、`math`（公式修訂）、`update`（內容更新）、`config`（組態變更）、`git`（版本控管）。
+* **標題時間一律以指令取得，嚴禁憑估計或記憶填寫**：寫入標題前先執行 `python .agents/skills/git-sync-guardian/scripts/log_time.py`，將輸出之臺北時間（UTC+8，格式 `YYYY-MM-DD HH:MM`）原樣填入 `## [...]`。此腳本不受本機時區影響，Windows、macOS 與雲端環境皆適用。`stage_log.py` 會擋下晚於現在 5 分鐘以上、或早於現在 60 分鐘以上之自己的新條目（後者僅於推送失敗後重試等情形，可以 `--allow-stale-log` 放行）。
+* **日誌連結一律使用相對路徑**，嚴禁寫入 `file:///C:/...` 等本機絕對路徑，以確保在 GitHub 與他台機器上皆不失效。
+* **寫入日誌即提交**：日誌條目代表一項工作已完成。追加自己的條目後，須在同一回合內依第十章以 `safe_commit_push.sh` 提交並推送該條目與本項工作修改的檔案，無須等待使用者另行指示（使用者明確要求暫緩時除外）。工作尚未完成、或使用者要求先不提交時，先不寫日誌；需記下進度或交接者，登記於 `wiki/todo.md`（見本章第 4 節）。寫入一律追加於檔尾，不得讀取後整檔覆寫，亦不得改動他人條目。
 
 ---
 
@@ -347,40 +345,23 @@ verification: "unverified"    # 內容核實狀態，同論文頁（見第七章
 
 > **雙向對應原則**：論文頁 `concepts` 列出某概念 slug 時，該概念頁之 `papers` 必須反向列出該論文，反之亦然。任一端新增、刪除或更名時，須同步更新另一端。
 
-### 3. 前端展示層雙欄與響應式架構規範 (`web/papers/`)
-為確保在行動裝置與桌面端均具備最高水準的閱讀體驗，每篇論文之網頁採用**「自適應雙欄/上下切換」**響應式佈局：
-
-#### 電腦桌面端佈局（Desktop Split-View 雙欄視圖）：
-* **左側固定欄（Left Column，3:4 豎版卡片區）**：
-  * 居中展示 3:4 豎版知識卡片，支援點擊左右箭頭按鈕、進度圓點或鍵盤 `←` / `→` **進行水平左右切換**。
-  * 採黏性固定定位（Sticky / Fixed），使讀者在右側滾動長文時，左側卡片依然可隨時交互對照。
-* **右側滾動欄（Right Column，學術長文區）**：
-  * 獨立視窗，支援滑鼠滾輪**上下流暢垂直滾動（Vertical Scroll）**。
-  * 完整展示由 `wiki/papers/*.md` 編譯的高級學術內容，公式部分全面啟用 KaTeX 向量級 LaTeX 渲染。
-
-> 桌面版之細部版面（左側窄導軌、右側資訊欄、卡片與長文捲動同步）與六張卡之配色（卡組丁），以 [`DESIGN.md`](./DESIGN.md) 第五章為準。
-
-#### 行動手機端佈局（Mobile Stacked View 上下疊加視圖）：
-* **上半部**：3:4 豎版卡片佔滿視覺黃金區，手指自然左右水平滑動（CSS Scroll-Snap）。
-* **最上方**：長文頁首（雙年份、中文與英文標題、「隨卡片｜全文」開關）置於卡片之上，使卡片下方直接接對應段落，滑卡片即可看到換段（2026-11-10 使用者確認）。
-* **下半部**：長文段落緊接卡片下方，自然順暢往下滑動閱讀，字體自動適配手機閱讀字號。頁首之「隨卡片｜全文」開關：預設「隨卡片」只顯示目前卡片對應之段落，滑卡片即換段；「全文」顯示完整長文，與卡片互不連動（2026-11-09 使用者確認，細節見 [`DESIGN.md`](./DESIGN.md) 第五章第 1 節）。
-
----
+### 3. 論文頁版面與六張卡 (`web/papers/`)
+每篇論文之網頁採自適應版面：桌面為雙欄，左側 3:4 卡片可以箭頭、圓點或方向鍵左右切換並保持固定，右側為 KaTeX 學術長文，可獨立上下捲動；手機為上下疊放，最上方為長文頁首，其下為可左右滑動之卡片與對應段落，並附「隨卡片｜全文」開關。版面細節以 [`DESIGN.md`](./DESIGN.md) 第五章為準（2026-12-04 起原桌面與手機佈局說明移至該處）。
 
 #### 3:4 豎版知識圖卡之 6 張節奏規範：
 > 各卡之欄位、字數上限、內容來源與 Card 3 示意圖規格，以 `paper-card-writer` 為準；卡片文字存於 `wiki/cards/<slug>.md`。
 
-* **Card 1｜時代銘文（The Hook）**：論文大標題、發表/獲獎雙年份、領域標籤、一句話白話直擊（「這項研究到底幫全人類解決了什麼？」）。
-* **Card 2｜世紀瓶頸（The Dilemma）**：視覺化痛點對比（Before vs. Problem），呈現過去科學家為什麼集體卡關。
-* **Card 3｜突破架構與原理（The Secret）**：核心突破原理與理論機制，**強制採用標準 LaTeX 渲染數學/物理/生醫公式**（如矩陣、衰減常數、能量泛函）。例外：原文只有通用評估指標公式、只有資料處理公式（篩選、切分、統計用；2026-11-10 使用者確認新增）或完全沒有公式（語言描寫、系統架構、描述性綜述等）時，不得自編公式，改用無公式模式，只放示意圖與說明（2026-11-09 使用者確認，見 `paper-card-writer` 之 `references/card-03-secret.md` 第四節）。
-* **Card 4｜決定性數據（The Evidence）**：決定性實驗的大數字指標（如 100% 激發率、0.7ms 抖動、5.1σ 信號值、78% 增產）。
-* **Card 5｜時代典範轉移（The Revolution）**：後續引發的產業革命、臨床藥物突破或學術典範轉移。發表兩年內、尚無後續研究之論文改用新論文模式，寫本篇公開之資源與作者明列之限制、下一步，不得編造影響（2026-11-09 使用者確認，見 `references/card-05-revolution.md` 第六節）。
-* **Card 6｜跨界思維與啟發（The Kairos）**：跨領域哲學反思與結尾金句。
+* **Card 1｜時代銘文（The Hook）**：標題、雙年份、領域標籤與一句白話導語。
+* **Card 2｜世紀瓶頸（The Dilemma）**：過去的做法與為何卡關。
+* **Card 3｜突破架構與原理（The Secret）**：核心原理，以 KaTeX 呈現原文公式並附示意圖。原文只有通用評估指標公式、只有資料處理公式或完全沒有公式時，不得自編公式，改用無公式模式（2026-11-09、11-10 使用者確認；`references/card-03-secret.md` 第四節）。
+* **Card 4｜決定性數據（The Evidence）**：決定性實驗的大數字指標，數字只取自證據表。
+* **Card 5｜時代典範轉移（The Revolution）**：後續之產業、臨床或學術典範轉移。發表兩年內、尚無後續研究者改用新論文模式，寫本篇公開之資源與作者列出之限制、下一步，不得編造影響（2026-11-09 使用者確認；`references/card-05-revolution.md` 第六節）。
+* **Card 6｜跨界思維與啟發（The Kairos）**：跨領域反思與結尾金句。
 
-> **我的關注論文改用新六章**（`my_focus: true`；2026-11-20 使用者決定）：我的關注是使用者看新文獻、決定要不要拿來報告的地方，須能快速看懂整篇流程，上列六張對此過於學術。故我的關注論文之卡片與論文頁長文改為：**01 一句話看懂**（封面加速覽：語言、任務、方法、資料、是否公開）、**02 要解決的問題**、**03 方法流程**（輸入、步驟、輸出）、**04 資料與實驗**、**05 結果**（基準與本篇對照）、**06 限制與可用性**（限制、要留意、公開程度、適合報告；長文末另有「延伸想法」小節）。不放開頭引言與示意圖；原文有核心公式時可放於 03。寫法見 `paper-card-writer` 之 `references/focus/`，論文頁骨架見 `paper-pipeline` 之 `references/paper-page-template.md`。群星論文維持上列六張，是否全站跟進日後再定。
+> **我的關注論文改用新六章**（`my_focus: true`；2026-11-20 使用者決定，由來見 `HISTORY.md`）：我的關注論文之卡片與論文頁長文改為：**01 一句話看懂**（封面加速覽：語言、任務、方法、資料、是否公開）、**02 要解決的問題**、**03 方法流程**（輸入、步驟、輸出）、**04 資料與實驗**、**05 結果**（基準與本篇對照）、**06 限制與可用性**（限制、要留意、公開程度、適合報告；長文末另有「延伸想法」小節）。不放開頭引言與示意圖；原文有核心公式時可放於 03。寫法見 `paper-card-writer` 之 `references/focus/`，論文頁骨架見 `paper-pipeline` 之 `references/paper-page-template.md`。群星論文維持上列六張，是否全站跟進日後再定。
 
 ### 4. 內容核實：核實狀態、問題清單與證據表
-查核發現若只寫在日誌，便無人追蹤修正（2026-11-08 起多輪審查之發現截至 2026-11-09 均未修正）。故內容核實以下列三者記錄，`lint_wiki.py` 會檢查三者一致：
+內容核實以下列三者記錄，`lint_wiki.py` 會檢查三者一致（由來見 [`HISTORY.md`](./HISTORY.md) 2026-11-09）：
 
 1. **`verification` 欄位（論文頁與概念頁必填）**：
 
@@ -424,7 +405,7 @@ verification: "unverified"    # 內容核實狀態，同論文頁（見第七章
    * 「類型」取 `wiki-content-audit` 之五類：本篇研究結果、後續研究、作者解釋、依原文數據計算、Wiki 詮釋。
    * 證據表只收強主張（數值、公式、「首次／證明／導致」等斷言、後續成果歸屬、臨床或監管狀態），敘事性背景句無須逐句列入。
    * 數值須逐一寫出並附表列與欄位，不得只寫「表 N 各數值」；論文頁每一條區塊公式須登記原文式號或頁碼，原文沒有的公式不得以區塊公式呈現（細則見 `wiki-content-audit` 寫作模式第 2、3 步）。`verified` 只代表當時已逐項核對，之後撰寫卡片者仍須回原文抽查（`paper-card-writer` 第二節第 17 條）。
-   * **方法步驟逐步登記**（2026-11-27 經使用者同意）：Card 3（我的關注論文為 03）之每個方法步驟一列，「位置」寫 `方法-N`，「主張」附 `〔原文：…〕` 照抄原文用詞；作者列為未來工作者另列「未來工作」並附 `〔關鍵詞：…〕`。卡片步驟行尾以 `〔方法-N〕` 指到該列，由 `check_cards.py` 比對名詞，並經他模型方法定向審查（`paper-card-writer` 之 `references/file-format.md` 第八節）。起因：常見錯誤第三類「方法寫成常見做法」27 筆集中於 Card 3，只列為必讀清單攔不住。
+   * **方法步驟逐步登記**（2026-11-27 經使用者同意）：Card 3（我的關注論文為 03）之每個方法步驟一列，「位置」寫 `方法-N`，「主張」附 `〔原文：…〕` 照抄原文用詞；作者列為未來工作者另列「未來工作」並附 `〔關鍵詞：…〕`。卡片步驟行尾以 `〔方法-N〕` 指到該列，由 `check_cards.py` 比對名詞，並經他模型方法定向審查（`paper-card-writer` 之 `references/file-format.md` 第八節）。
    * **「位置」寫齊、後續研究與獎項附出處**（2026-11-27 經使用者同意）：一列被哪幾張卡用到，「位置」就寫哪幾張；Card 5 每筆後續研究附 DOI；獎項登記官方來源（得獎者不一定是本篇作者）。新卡片之強斷言、Card 4 數字與 Card 5 里程碑只與位置對應本卡之列比對（`paper-card-writer` 之 `references/file-format.md` 第九節）。
 
 ### 5. 待辦清單 `wiki/todo.md`
@@ -480,57 +461,29 @@ verification: "unverified"    # 內容核實狀態，同論文頁（見第七章
 >
 > **已收斂之舊標籤**：早期條目曾使用 `#腦科學`、`#有機化學`、`#臨床醫學`、`#AI-for-Science`、`#代謝醫學`、`#量子計算`、`#腫瘤生物學`、`#創新經濟學`、`#精準醫療`、`#世界模型`、`#氣候韌性` 等白名單外標籤，已於 2026-11-06 索引重建時收斂至上表；概念頁曾使用之 `#計算神經學`、`#腦機介面` 亦於 2026-11-07 收斂。上列標籤後續收錄不得再使用。
 >
-> **2026-11-07 調整（經使用者確認）**：`#統計物理` 正式登記為 `physics` 標籤，並自上述收斂清單移出；`#古人類學` 由 `physics` 改歸 `bio`；`#化學合成` 由 `physics` 改歸 `energy`。
->
-> **2026-11-08 調整（經使用者確認）**：配合 `raw/my-focus/` 碩士論文研究主題（臺灣南島語與低資源機器翻譯），於 `ai` 色系白名單正式登記 `#自然語言處理` 與 `#計算語言學`。
->
-> **2026-11-08 學科重劃（經使用者確認）**：`domain` 由五值擴為六值。`energy`（清潔能源與新材料）更名為 `chem`（化學、材料與能源），原有三個標籤隨之移轉，使諾貝爾化學獎類條目有對應色系；新增 `human`（語言、心理與社會），登記 `#語言學`、`#心理學`、`#社會學`；`ai` 擴為「人工智慧、計算與數學」並登記 `#數學`；`physics` 擴為「物理、天文與地球科學」並登記 `#地球科學`、`#氣候科學`。上限原則：`domain` 以不超過七值為度，以維持色彩可辨識度，細分需求一律交由 `domain_tags` 承擔。
+> **白名單調整紀錄**：2026-11-07 與 2026-11-08 之標籤登記、改歸與學科重劃（經使用者確認）之經過見 [`HISTORY.md`](./HISTORY.md)。上限原則：`domain` 以不超過七值為度，以維持色彩可辨識度，細分需求一律交由 `domain_tags` 承擔。
 
 ---
 
 ## 九、使用者原則最高條款
 * **尊重使用者的審核權限**：未經使用者明確指示或確認，不可擅自批量竄改核心檔案。
 * **日誌身分與模型型號硬性標註**：每次寫入 `wiki/log.md` 時，必須在條目中如實載明當前操作之「AI 代理身分名稱」（例如：Antigravity by Google DeepMind）與「底層模型版本型號」（例如：Gemini 3.8 Flash），嚴禁匿名或省略，以確保知識庫長期演進之審計透明度。
-* **「提交必含推送」原子操作**：凡使用者要求「提交」、「commit」或階段任務完成時，AI 必須將 `commit` 與 `push` 視為單一原子操作，嚴禁留滯本機 commit 不推送；動工前一律先檢查遠端動態（詳見第十章）。
-* **LaTeX 完美適配為絕對重點**：每一篇論文之理論推導、動力學方程與關鍵參數，必須提供完整合規的 KaTeX 向量排版，並確保在手機與 3:4 豎版卡片上具備橫向防溢出與自適應換行能力，嚴禁截圖代替公式。原文沒有公式的研究不得為了湊公式而自編（見第七章第 3 節 Card 3 之例外）。
-* **拒絕任何表情符號（Emoji）**：全庫一律採用文字、中括號標籤或純幾何符號，維持嚴謹典雅的學術出版風格。
 * **保持專案輕量**：主倉庫一律不收納原始 PDF 大檔案，原始 PDF 僅存於私有倉庫 Mine-RAW（見第五章）；`wiki/` 與 `web/` 引用原文時一律採用 DOI/arXiv 官方超連結跳轉。
+* 另有三項全庫原則分見他章：禁用表情符號（文件開頭與入口速查）、提交必含推送（第十章第 1 條）、LaTeX 完美適配與不得自編公式（第三章、第七章第 3 節）。
 
 ---
 
 ## 十、多 AI 協同開發與雙倉庫版本控制協定（Multi-AI Git Protocol）
 
-> **協作背景**：
-> 本專案採用多代理人（Multi-AI）異步協同開發架構，包括 Anthropic Claude Code、OpenAI Codex / GPT、Google Antigravity / Gemini 等多個前沿 AI 系統同時參與本專案之程式開發、論文翻譯與知識庫維護。
-> 同時，專案存在嚴格的雙倉庫拓撲：公開主倉庫（`Epoch-Kairos`）與私有原始資料倉庫（`raw/` 內的 `Mine-RAW`）。
-> 由於多個 AI 在不同環境提交內容，為徹底根絕「分支分岔（Divergent branches）」、「本機遺留 commit 未推送導致狀態脫節」、「遠端衝突覆蓋」、「誤提交他人修改」、「日誌寫入後遲未提交」等結構性混亂，全專案所有 AI 代理人必須嚴格遵守以下各項鐵律：
+> 多個 AI（Anthropic Claude Code、OpenAI Codex、Google Antigravity 等）在不同環境非同步提交，且專案有公開主倉庫（`Epoch-Kairos`）與私有倉庫（`Mine-RAW`，位於 `raw/`）兩個倉庫，全體代理須遵守以下各條。第 1 至 7 條之細則、指令與 SOP 以 [`git-sync-guardian`](./.agents/skills/git-sync-guardian/SKILL.md) 為準（2026-12-04 起本章只留摘要）；各條之由來見 [`HISTORY.md`](./HISTORY.md)。
 
-1. **「提交必含推送（Commit Implies Push）」原子操作鐵律**：
-   - 只要使用者指示「提交」、「commit」或當 AI 完成某一階段性任務進行版本固化時，**必須將 `git commit` 與 `git push` 視為單一不可分割的原子操作**。
-   - 嚴格禁止任何僅執行 `git commit` 而將 commit 留滯於本機不推送的行為。AI 在回報任務完成時，必須確認本地分支與遠端分支完全對齊（`Ahead: 0`）。
-2. **「動工與提取前必先檢查遠端（Pre-flight Fetch Check）」防分岔機制**：
-   - 在開始任何實質性的檔案修改、或在執行 `git pull` 前，AI 必須主動執行 `git fetch origin main`，檢查遠端是否有其他 AI 剛剛推送的新 commit。
-   - 若遠端領先（Behind）且無衝突，優先透過快速前進或合流整合；若發現本機與遠端已分岔（Divergent），必須立即進行三方合併（3-way merge），且在合併時完整保留各方日誌。
-3. **「雙倉庫一體化覆蓋（Dual-Repo Parity）」**：
-   - 若當前任務涉及 `raw/` 內的任何原始素材、文獻剪藏或新生成之 PDF 譯本，檢查與提交推送操作必須在主倉庫（`Epoch-Kairos`）與私有倉庫（`Mine-RAW`，位於 `raw/`）兩邊皆完整執行。不可顧此失彼。
-4. **「日誌並行合流原則（Log Append-Only Concurrency）」**：
-   - `wiki/log.md` 為追加模式（Append-only）。當多個 AI 同時在日誌末尾追加紀錄而產生 Git 合併衝突時，一律按時間戳記先後排序並保留所有條目，嚴禁覆蓋或抹除其他 AI 的工作紀錄。
-5. **「只提交自己的修改（Commit Only Your Own Changes）」**：
-   - 多個 AI 共用同一個工作目錄，工作目錄中常同時存在其他代理尚未提交的修改。嚴禁使用 `git add -A`、`git add .` 或 `git commit -a`；提交前須以 `git diff --stat` 逐檔確認，只暫存自己修改的檔案，未追蹤之資料夾（如他人的 `work/`）一律不得加入。
-   - `wiki/log.md` 只可提交「執行代理」為自己的條目，其他代理尚未提交的條目須留在工作目錄，由其主人自行提交；以 `scripts/stage_log.py` 逐條暫存。
-   - `wiki/issues.md` 亦為共用檔案，只可提交自己修改的問題條目：`safe_commit_push.sh` 列出該檔時須以 `--issue EK-NNN` 指定編號，由 `scripts/stage_issues.py` 逐條暫存。已結案條目之歸檔搬移只能由 `archive_issues.py` 執行，提交時以 `--issue ARCHIVED` 暫存（見第七章第 4 節）。
-   - `wiki/todo.md` 亦為共用檔案：`safe_commit_push.sh` 列出該檔時須以 `--todo TD-NNN` 指定自己新增、修改或刪除之條目，由 `scripts/stage_todo.py` 逐條暫存（含刪除）。
-   - 合流遠端時以 `git merge --autostash` 暫收他人未提交的修改，合流後放回並維持未暫存狀態；不得把他人的修改併入自己的提交。
-   - 背景：2026-11-08 曾發生 Claude Code 以整檔加入 `wiki/log.md`，誤將 Codex 尚未提交的 4 筆審查紀錄帶入自己的提交；舊版 `safe_commit_push.sh` 亦以 `git add -A` 暫存全部檔案。
-6. **「寫入日誌即提交（Log Implies Commit）」**：
-   - 在 `wiki/log.md` 追加自己的條目後，必須在同一回合內以 `safe_commit_push.sh` 提交並推送該條目與本項工作修改的檔案，無須等待使用者另行說「提交」；僅在使用者明確要求暫緩時例外。
-   - 工作尚未完成、或使用者要求先不提交時，先不要寫日誌；進度與交接事項登記於 `wiki/todo.md`（見第六章第 4 節），完成後再寫日誌並提交。
-   - 寫日誌一律追加於檔尾，不得讀取整份日誌後整檔寫回（會覆蓋他人剛追加、尚未提交的條目），亦不得改動他人條目。
-   - 標題時間一律先執行 `scripts/log_time.py` 取得，不得憑估計填寫（規則見第六章 Ingest 第 5 步；`stage_log.py` 會機械檢查）。
-   - 目的：日誌是共用檔案，條目滯留在工作目錄會被他人誤帶、阻擋同步，甚至遭覆寫；每筆日誌都對應一個已推送的提交，多 AI 協作出問題時才能立即追查。
-7. **專屬輔助技能與工具鏈調用**：
-   - 專案已建立專屬 Skill `.agents/skills/git-sync-guardian/`，內建狀態審計、安全合流與推送腳本（同時提供跨平台 Python 版 `scripts/status.py`、`scripts/sync.py`、`scripts/safe_commit_push.py` 與 Bash 版 `scripts/status.sh`、`scripts/sync.sh`、`scripts/safe_commit_push.sh`；Windows PowerShell 或沙盒環境優先使用 `.py` 版以省去啟動外部 Bash 之權限耗時）及日誌工具（`scripts/log_time.py` 取得日誌標題時間、`scripts/stage_log.py` 逐條暫存自己的日誌、`scripts/stage_issues.py` 逐條暫存自己修改的問題條目、`scripts/stage_todo.py` 逐條暫存自己修改的待辦條目並提供下一個編號、`scripts/log_tail.py` 依條目讀取日誌最後幾筆、`scripts/merge_log.py` 依 append-only 自動排解日誌衝突），各 AI 應主動調用該工具鏈以確保版控一致性。`safe_commit_push.py` / `safe_commit_push.sh` 須明確列出要提交的檔案並以 `--agent` 指定執行代理名稱。`stage_log.py` 暫存之條目順序一律跟隨工作目錄，不依時間重排，以免提交後日誌持續顯示為已修改。其餘專屬 Skill 見第六章開頭之 Skill 一覽。
-   - `safe_commit_push.py` / `.sh` 只接受倉庫內單一相對檔案路徑，拒絕資料夾與路徑跳脫，並以 literal pathspec 暫存；執行前須確認目前分支為 `main`，且先成功 fetch 才能暫存或建立提交。`status.py` / `.sh` 的本機 Git 查詢失敗必須回報未知狀態及非零退出碼；日誌衝突的合併提交失敗不得回報成功。
+1. **提交必含推送（Commit Implies Push）**：`commit` 與 `push` 為單一原子操作，嚴禁將 commit 留在本機；回報完成時本機須與遠端對齊（`Ahead: 0`）。
+2. **動工前先檢查遠端（Pre-flight Fetch Check）**：實質修改或 `git pull` 前先執行 `git fetch origin main`；遠端領先則快進或合流，分岔則三方合併並保留各方日誌，不得強制推送。
+3. **雙倉庫一體化（Dual-Repo Parity）**：開工前兩個倉庫皆須確認已與遠端同步；涉及 `raw/` 之修改另在 `Mine-RAW` 提交推送，不可顧此失彼。
+4. **日誌並行合流（Log Append-Only Concurrency）**：`wiki/log.md` 合併衝突時依時間戳記排序並保留全部條目（`merge_log.py`），嚴禁覆蓋他人紀錄。
+5. **只提交自己的修改（Commit Only Your Own Changes）**：嚴禁 `git add -A`、`git add .`、`git commit -a`；提交前以 `git diff --stat` 逐檔確認，只暫存自己修改的檔案。`wiki/log.md` 只提交自己的條目（`stage_log.py`）；`wiki/issues.md` 以 `--issue EK-NNN` 逐條暫存（歸檔搬移只能由 `archive_issues.py` 執行，提交時以 `--issue ARCHIVED`）；`wiki/todo.md` 以 `--todo TD-NNN` 逐條暫存。合流以 `git merge --autostash` 保留他人未提交之修改，不得併入自己的提交。
+6. **寫入日誌即提交（Log Implies Commit）**：追加自己的日誌條目後，須在同一回合內提交並推送；細則見第六章第 5 節。
+7. **工具鏈**：版控一律以 `git-sync-guardian` 之腳本操作（`status`、`sync`、`safe_commit_push` 皆有 Python 與 Bash 版，Windows PowerShell 或沙盒環境優先用 `.py`）。`safe_commit_push` 須明確列出倉庫內單一相對檔案路徑並以 `--agent` 指定執行代理，只在 `main` 且 fetch 成功後才暫存與提交。
 
 8. **「平行 worktree 作業（Parallel Worktrees）」**（2026-11-15 經使用者同意）：
    - 總指揮（目前為使用者 Mac 上之 Claude Code，依 `subagent-dispatch`）可讓多個會改檔的代理同時工作，例如同時收錄數篇論文。每個代理各用一個由該 Skill 之 `worktree.sh create` 建立之獨立 worktree（detached，不開分支），不在主倉庫工作目錄內改檔。`raw/` 與 `.venv-mineru` 以符號連結指向主倉庫那份，`raw/` 仍依第五章唯讀。
@@ -538,9 +491,7 @@ verification: "unverified"    # 內容核實狀態，同論文頁（見第七章
    - **worktree 內不提交、不推送、不寫日誌**；`safe_commit_push` 只能在 `main` 執行，於 detached worktree 中本即無法提交。代理要登記之問題或待辦寫在回覆中，不直接改 `wiki/issues.md`、`wiki/todo.md`；編號由總指揮於收回時統一分配。
    - **收回與提交**：外圈查核通過後，總指揮以 `worktree.sh harvest --apply` 把歸屬內之改動套回主倉庫工作目錄（主倉庫同一檔有他人未提交之修改或補丁套不上時，腳本拒絕套用）；共用檔案之改動另存補丁，由總指揮逐項判斷後手動處理。之後逐篇完成概念頁與索引、首頁重建、編號後移之他篇論文頁重建，並依第 5、6 條一篇一個提交、一筆日誌，不得把多篇合併為一個提交。
    - **子代理參與的紀錄**（2026-11-27 經使用者同意）：留言板只是即時進度，不作紀錄。紀錄留在兩處：（1）收回後該篇之日誌條目，逐一列出參與的子代理、模型、角色（作者或審查者）、輪數與找到的問題編號；（2）子代理找到且確實改動內容之問題，登記於 `wiki/issues.md`，「發現於」寫明提出者與核對者（第七章第 4 節）。子代理不各自寫日誌。
-   - 背景：此前規定同一時間只有一個會寫檔之代理，收錄數篇論文只能逐篇排隊；改為各篇在獨立 worktree 平行進行、由總指揮逐篇收回，既可加速，又不違反第 5 條（只提交自己的修改）與一篇一個提交之原則。
 
 9. **「撤回工作不刪紀錄（Undo Without Erasing Records）」**（2026-11-22 經使用者同意）：
    - 要撤回一次收錄或修改時，不得以 `git revert`、`git reset`、`git checkout <舊提交> -- <檔案>` 等方式回退整個提交或整份共用檔。只撤回內容檔（論文頁、證據表、卡片檔、網頁等）；`wiki/log.md`、`wiki/issues.md`（含 `wiki/issues/closed/`）、`wiki/todo.md` 一律保留，另追加一筆日誌寫明撤回範圍與原因，相關問題改狀態或另開新條目，不刪除。
    - `lint_wiki.py` 比對 Git 歷史：曾經提交過的日誌條目（依標題時間）與問題編號，現在找不到即報 ERROR 並指出刪除之提交。若為誤刪，經使用者同意後，日誌條目放回原時間位置並加「補記」行說明；問題條目放回原處，編號已被他筆使用時併入後繼條目之「前身」行。新問題編號以 `stage_issues.py --next-id` 取得，連日誌中出現過之編號一併排除，誤刪之編號不會被重新取用。
-   - 背景：2026-11-10 23:19 提交 `0a17f2f` 以回退整個提交之方式撤回光遺傳學收錄，連帶刪除一筆日誌與一筆問題（EK-204），且未寫日誌；提交腳本之防刪檢查因未經腳本而失效，EK-204 之後又被另一問題取用。2026-11-11 以 `wiki/history/` 單獨保存原文；2026-11-22 經使用者同意，日誌條目放回原位、原問題併入 EK-219 之「前身」行，`wiki/history/` 刪除。
