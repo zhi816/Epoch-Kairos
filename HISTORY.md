@@ -199,6 +199,13 @@
 - **規則位置**：`AGENTS.md` 第四章、第六章開頭與第 3、5 節、第七章第 1、4 節、第十章。
 - **紀錄**：日誌 [2026-12-04 20:43] rule。
 
+### 2026-12-05｜wiki-content-audit 與 git-sync-guardian 改為分步讀取
+- **問題**：Skill 平時只載入描述，用到時才讀 SKILL.md，`references/` 原則上要用時才讀。`wiki-content-audit` 約 30 KB，寫作模式與查核模式都寫在 SKILL.md，做哪一種都要兩種一起讀；`git-sync-guardian` 約 20 KB，每次提交都會載入，但腳本參數、SOP 與衝突排解都寫在 SKILL.md。
+- **考慮過的做法**：`paper-card-writer` 規定每次讀完全部 `references/`（約 124 KB），收益最大，但當初這樣規定是為了防止偷工，先不動；把 Skill 內之歷史背景移到本檔，量只約 7 KB，暫緩。
+- **決定**（經使用者同意）：`wiki-content-audit` 之 SKILL.md 只留共用原則、證據來源、判定、交付與腳本，寫作模式第 1 至 5 步移到 `references/writing.md`（步驟編號不變，各處「寫作模式第 N 步」之引用照舊有效），兩階段驗證與共用核對標準移到 `references/checks.md`，查核模式移到 `references/audit.md`，問題歸檔移到 `references/archive.md`；做到哪一步才讀哪一份，但讀到的那份須整份讀完。`git-sync-guardian` 之 SKILL.md 只留七條鐵律與常用指令，腳本參數與逐條暫存細節移到 `references/scripts.md`，SOP 與日誌衝突排解移到 `references/sop.md`；原「核心痛點」之事件本檔第 2026-11-08 各節已有記載，刪去。補記一件原只寫在 Skill 之事：2026-11-09 Claude Code 整檔提交問題清單，誤把 Antigravity 尚未提交之 EK-008 至 EK-011 狀態變更帶入，因此問題清單也改為以 `--issue` 逐條暫存。`wiki-content-audit` 之 SKILL.md 由約 30 KB 減為約 8 KB，`git-sync-guardian` 由約 20 KB 減為約 5 KB。
+- **規則位置**：`.agents/skills/wiki-content-audit/`、`.agents/skills/git-sync-guardian/`。
+- **紀錄**：日誌 [2026-12-05 11:41] rule。
+
 ---
 
 ## 第二部分：美術演進

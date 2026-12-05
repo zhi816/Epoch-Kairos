@@ -318,7 +318,7 @@ def main():
                     print('ERROR: 日誌衝突已整理，但合併提交失敗；請保留現況並人工處理。')
                     sys.exit(commit_res.returncode)
             else:
-                print('ERROR: 合併衝突。請依 SKILL.md SOP-3 人工排解並完成合併提交後再執行 git push origin main。')
+                print('ERROR: 合併衝突。請依 git-sync-guardian 之 references/sop.md SOP-3 人工排解並完成合併提交後再執行 git push origin main。')
                 print('       若有 autostash，請以 git stash list 確認並還原。')
                 sys.exit(1)
 

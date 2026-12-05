@@ -2878,3 +2878,8 @@
   - 第十章第 8 條移除，編號保留，以免第 9 條之引用失效；其中「子代理參與之紀錄」與 worktree 無關，移至第六章第 5 節。`paper-pipeline`、`paper-card-writer` 之平行 worktree 例外改指使用者層級 `subagent-dispatch`；使用者層級該 Skill（不在本倉庫）之兩處舊引用同步改寫。
   - [HISTORY.md](../HISTORY.md) 第一部分追加本次經過。
   - 驗證：`lint_wiki.py` ERROR 0（WARN 21，與本次無關）；`check_cards.py` ERROR 0；`build_home.py --check` 一致；`tools/tests` 通過；AGENTS.md、README.md 連結皆存在、無表情符號。
+
+## [2026-12-05 11:41] rule | wiki-content-audit 與 git-sync-guardian 改為分步讀取 | 全域
+- **執行代理**：Claude Code by Anthropic
+- **模型版本**：Claude Opus 5.5
+- **具體變更**：經使用者同意，兩份 Skill 之 SKILL.md 只留每次都要用的內容，其餘移到 `references/` 依步驟讀取。`wiki-content-audit`：SKILL.md 留目標、使用時機、分步讀取表、證據來源、判定、交付與腳本（約 30 KB 減為約 8 KB）；新增 `references/writing.md`（寫作模式第 1 至 5 步，編號不變）、`references/checks.md`（兩階段驗證與共用核對標準、吸引子）、`references/audit.md`（查核模式）、`references/archive.md`（問題歸檔）。`git-sync-guardian`：SKILL.md 留七條鐵律摘要與常用指令（約 20 KB 減為約 5 KB）；新增 `references/scripts.md`（腳本參數、行為與逐條暫存細節）與 `references/sop.md`（SOP-1 至 3）；原「核心痛點」事件已見 `HISTORY.md`，刪去。連帶修正：`safe_commit_push.py`、`.sh` 之衝突訊息改指 `references/sop.md`；`paper-card-writer` 之 `references/card-wall.md` 與 `wiki-content-audit` 之 `common-errors.md` 指向新位置；`HISTORY.md` 第一部分追加本次一節。`lint_wiki.py` ERROR 0、`check_cards.py` ERROR 0、`build_home.py --check` 一致。

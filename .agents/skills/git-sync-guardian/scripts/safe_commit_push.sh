@@ -207,7 +207,7 @@ if [ "$BEHIND" -gt 0 ]; then
         exit 1
       fi
     else
-      echo "ERROR: 合併衝突。請依 SKILL.md SOP-3 人工排解並完成合併提交後再執行 git push origin main。"
+      echo "ERROR: 合併衝突。請依 git-sync-guardian 之 references/sop.md SOP-3 人工排解並完成合併提交後再執行 git push origin main。"
       echo "       若有 autostash，請以 git stash list 確認並還原。"
       exit 1
     fi

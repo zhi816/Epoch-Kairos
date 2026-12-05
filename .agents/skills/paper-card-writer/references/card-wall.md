@@ -121,7 +121,7 @@ INFO  wiki/cards/xxxx.md 尚未提交，未放上卡片牆。……
    2. `wiki/log.md` 也衝突時：`python .agents/skills/git-sync-guardian/scripts/merge_log.py`，再 `git add wiki/log.md`。
    3. 執行 `python tools/build_home.py`（**不加** `--card`：合併中的 Git 索引已含雙方提交之卡片），確認清單中同時有你的卡片與對方新提交之卡片、ERROR 0。
    4. `git add web/index.html`，`git commit --no-edit`，`git push origin main`。
-   5. `git stash list` 有 autostash 項目時，`git stash pop` 放回他人未提交之修改（`git-sync-guardian` 第三章第 2 節）；放回又衝突時停止，告知使用者。
+   5. `git stash list` 有 autostash 項目時，`git stash pop` 放回他人未提交之修改（`git-sync-guardian` 之 `references/scripts.md` 第 2 節）；放回又衝突時停止，告知使用者。
    6. 回到本步第 2 項，以 `--check` 確認一致。
 
 ## 五、平行批次：由協調者統一上牆
